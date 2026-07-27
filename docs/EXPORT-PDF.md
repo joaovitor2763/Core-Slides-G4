@@ -1,105 +1,110 @@
 # Export PDF — Chrome headless, 1 slide por vez
 
-> Como exportar um deck de slides HTML pra PDF em paisagem 16:9, **sem os bugs** de "mesclar tudo num único HTML".
+> Processo obrigatório para PDF 16:9. Nunca mescle os slides em um único HTML antes de imprimir.
 
 ## TL;DR
 
 ```bash
-# 1. Setup
-mkdir -p pdf
-cp -r assets pdf/
-cd pdf
+CORE_SLIDES="$HOME/Documents/GitHub/Core-Slides-G4"
+DECK="/caminho/do/meu-deck"
+SCRATCH="/tmp/g4-slide-pdf"
+OUT="$DECK/Meu-Deck.pdf"
 
-# 2. Pra cada slide: copia com overrides + renderiza
-for f in ../templates/[0-9][0-9]-*.html; do
+rm -rf "$SCRATCH"
+mkdir -p "$SCRATCH/html" "$SCRATCH/pdf"
+cp -R "$DECK/assets" "$SCRATCH/html/assets"
+
+for f in "$DECK"/[0-9][0-9]-*.html; do
   name=$(basename "$f")
-  out_name="${name%.html}-pdf.html"
-  has_dark=$(grep -c "mode-dark" "$f")
-  if [ "$has_dark" -gt 0 ]; then bg="#001A2D"; else bg="#F5F4F3"; fi
+  mode=light
+  grep -q "mode-dark" "$f" && mode=dark
 
-  python3 -c "
-import re
-with open('$f') as fp: content = fp.read()
-inject = '''<style>@page { size: 1600px 900px; margin: 0; } html,body { margin:0; padding:0; background:$bg; width:1600px; height:900px; overflow:hidden; }</style>
-<style>.slide { position:relative !important; top:0 !important; left:0 !important; transform:none !important; margin:0 !important; width:1600px !important; height:900px !important; }</style>'''
-content = re.sub(r'(<head[^>]*>)', r'\1\n' + inject, content, count=1)
-with open('$out_name', 'w') as fp: fp.write(content)
-"
+  python3 "$CORE_SLIDES/scripts/prepare-pdf-slide.py" \
+    "$f" "$SCRATCH/html/$name" --background "$mode"
 
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
     --headless --disable-gpu --no-sandbox \
     --no-pdf-header-footer --no-margins --hide-scrollbars \
     --virtual-time-budget=8000 \
-    --print-to-pdf="${name%.html}.pdf" \
-    "file://$(pwd)/$out_name" > /dev/null 2>&1
+    --print-to-pdf="$SCRATCH/pdf/${name%.html}.pdf" \
+    "file://$SCRATCH/html/$name" > /dev/null 2>&1
 done
 
-# 3. Merge
-cd pdf
-ls [0-9][0-9]-*.pdf | sort > /tmp/pdfs.txt
-pdf-tool merge $(cat /tmp/pdfs.txt) -o Meu-Deck.pdf
-
-# 4. Resultado: 1 página por slide, paisagem 16:9, ~3-5MB
+pdf-tool merge "$SCRATCH"/pdf/[0-9][0-9]-*.pdf -o "$OUT"
 ```
 
-## Por que **1 slide por vez**?
+Resultado: uma página por slide, 1600×900, paisagem 16:9.
 
-O bug clássico é mesclar todos os 29 slides num único HTML e imprimir. O resultado:
-- `.slide` usa `position: absolute; top: 50%; left: 50%` (pra centralizar no stage) — colide em cascata
-- `@page` do CSS não escala direito
-- Slide 16 (Centauro × Cyborg) com 2 colunas vira 1 coluna com texto sobreposto
+## Por que um slide por vez
 
-A solução é renderizar **cada slide individualmente** com Chrome headless, com overrides de CSS que neutralizam o `position: absolute` + `@page` size, e depois mesclar com `pdf-tool merge`.
+Mesclar todos os slides em um HTML reintroduz os bugs do canvas:
 
-## O que cada injeção faz
+- `.slide` usa `position:absolute; top:50%; left:50%` no navegador;
+- `@page` não escala essa composição corretamente;
+- grids e colunas podem colapsar ou se sobrepor;
+- scripts de fit e animações competem com a impressão.
 
-```html
-<!-- 1. Força @page em 1600x900 sem margem -->
-<style>
-  @page { size: 1600px 900px; margin: 0; }
-  html, body {
-    margin: 0; padding: 0;
-    background: #001A2D;  /* navy se dark, paper se light */
-    width: 1600px; height: 900px;
-    overflow: hidden;
-  }
-</style>
+O helper prepara cada arquivo isoladamente, e só depois os PDFs são mesclados.
 
-<!-- 2. Neutraliza o position:absolute do .slide -->
-<style>
-  .slide {
-    position: relative !important;
-    top: 0 !important; left: 0 !important;
-    transform: none !important;
-    margin: 0 !important;
-    width: 1600px !important;
-    height: 900px !important;
-  }
-</style>
+## O que `prepare-pdf-slide.py` faz
+
+1. Remove todos os scripts, incluindo fit e runtime de animações.
+2. Marca o `<html>` como `data-g4-render="static"`.
+3. Injeta `@page { size:1600px 900px; margin:0 }`.
+4. Neutraliza posição e transform do `.slide`.
+5. Força elementos `data-g4-animation` ao estado final visível:
+
+```css
+[data-g4-animation] {
+  animation: none !important;
+  opacity: 1 !important;
+}
+[data-g4-animation="fade-up"],
+[data-g4-animation="fade-down"],
+[data-g4-animation="fade-left"],
+[data-g4-animation="fade-right"] { translate: none !important; }
+[data-g4-animation="zoom"] { scale: 1 !important; }
+[data-g4-animation="wipe"] { clip-path: none !important; }
 ```
+
+Assim, elementos `on-click` também aparecem no PDF.
+
+## Animações CSS próprias
+
+O helper garante o estado final apenas do contrato `data-g4-animation-*`. Uma animação CSS/WAAPI customizada precisa ter um estado base visualmente válido sem script.
+
+Antes do PDF:
+
+- evite depender de `opacity:0` como estilo base;
+- forneça fallback estático;
+- valide o arquivo preparado no navegador;
+- se necessário, crie um override específico de impressão no slide.
+
+Veja [ANIMATIONS.md](ANIMATIONS.md) para a política de conflitos e wrappers.
 
 ## Pré-requisitos
 
-- **Google Chrome** no path padrão (`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` no Mac, ou `google-chrome` no Linux)
-- **pdf-tool** no PATH (vem com G4 OS)
-- **Python 3** pra injetar o CSS
+- Google Chrome, Edge ou Chromium.
+- Python 3.
+- `pdf-tool` no PATH.
+- Pasta `assets/` copiada ao lado dos HTMLs preparados.
 
-## Limitações conhecidas
+## Vídeos e fontes
 
-- `--screenshot` (PNG único) do Chrome **não decodifica imagens** antes do print — você vai pegar o frame antes das imagens carregarem
-- **Vídeos** `<video>` precisam estar em formato compatível (mp4/h264) e terem thumbnail de poster
-- **Fonts externas** (Google Fonts) precisam carregar — `--virtual-time-budget=8000` dá 8s pra carregar
-
-## Comprimir vídeo antes (se algum slide tiver .mp4)
+- Vídeos devem ter `poster`; PDF não captura movimento.
+- Comprima MP4 antes de publicar:
 
 ```bash
-ffmpeg -y -i original.mp4 -vf "scale=-2:480" -c:v libx264 -preset slow -crf 28 -an -movflags +faststart out.mp4
-# 33MB → ~600KB, qualidade suficiente pra projetor
+ffmpeg -y -i original.mp4 -vf "scale=-2:480" \
+  -c:v libx264 -preset slow -crf 28 -an -movflags +faststart out.mp4
 ```
 
-## Resultado esperado
+- `--virtual-time-budget=8000` dá tempo para imagens e fontes externas carregarem.
 
-- 29 páginas (1 por slide)
-- Paisagem 16:9 (16.67" × 9.38")
-- ~3-5 MB pra deck sem vídeo, ~5-8 MB com vídeo
-- Visual idêntico ao navegador
+## QA
+
+- Número de PDFs individuais = número de slides.
+- Número de páginas do PDF final = número de slides.
+- Nenhum elemento animado está invisível.
+- Dark slides mantêm fundo `#001A2D`; light slides usam `#F5F4F3`.
+- Verificar visualmente capa, grids densos, imagens e um slide com `on-click`.

@@ -81,6 +81,32 @@ print(f'src=\"data:image/jpeg;base64,{b64}\"')
 " > image-data-uri.txt
 ```
 
+### Adicionar ou ajustar animação
+
+Use o contrato declarativo reconhecido pelo G4 Slide Editor:
+
+```html
+<div data-g4-animation="fade-up"
+     data-g4-animation-duration="550"
+     data-g4-animation-delay="100"
+     data-g4-animation-easing="ease-out"
+     data-g4-animation-trigger="on-click"
+     data-g4-animation-order="1">
+  ...
+</div>
+```
+
+Se o elemento já possui `data-g4-animation-*`, altere os atributos existentes; não aninhe outra animação. Se o mesmo nó já possui `animation`, `translate`, `scale` ou `clip-path`, crie uma camada dedicada em vez de sobrescrever. Não use wrapper automático sem revisar grid/flex/posicionamento.
+
+Depois da edição:
+
+```bash
+node scripts/reconcile-animations.js --deck ./meu-deck
+node scripts/reconcile-animations.js --deck ./meu-deck --check
+```
+
+Contrato completo: [`ANIMATIONS.md`](ANIMATIONS.md).
+
 ### Criar layout 2 colunas dentro de um slide existente
 
 ```html
@@ -172,6 +198,20 @@ ifr.setAttribute('srcdoc', s.html);
 <!-- O parent tem style.css inline, mas o iframe via srcdoc cria documento novo -->
 <!-- Fix: inline o style.css em cada slide também -->
 ```
+
+### 9. Animação duplicada ou conflito de movimento
+
+```html
+<!-- Bug: o mesmo nó tem movimento nativo e entrada G4 incompatível -->
+<div style="animation:pulse 1s infinite; translate:4px 0" data-g4-animation="fade-up">...</div>
+
+<!-- Fix: separe responsabilidades em camadas planejadas -->
+<div class="slot" data-g4-animation="fade-up">
+  <div class="pulse-native">...</div>
+</div>
+```
+
+O reconciliador aponta conflitos inline; propriedades vindas de stylesheet exigem inspeção do computed style.
 
 ## Quando usar sub-agente Opus 4.7
 

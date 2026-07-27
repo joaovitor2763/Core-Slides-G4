@@ -82,3 +82,14 @@ Cada template é um HTML independente com:
 - `fit()` ao final para escalar o canvas.
 
 Para criar um novo framework, copie o template geometricamente mais próximo, preserve o skeleton e recalcule posições, raios, ângulos e conectores antes de trocar o conteúdo.
+
+## Animações editáveis
+
+Os layouts aceitam o contrato `data-g4-animation-*` do G4 Slide Editor. Preserve animações existentes, separe movimento CSS incompatível em uma camada própria e rode o reconciliador no deck do projeto — nunca na biblioteca-base.
+
+```bash
+node <CORE_SLIDES>/scripts/reconcile-animations.js --deck ./meu-deck
+node <CORE_SLIDES>/scripts/reconcile-animations.js --deck ./meu-deck --check
+```
+
+Thumbnails e previews devem ficar estáticos; apresentação e tela do público consomem a sequência antes de trocar de slide. Contrato, triggers, conflitos, PDF e QA: [`docs/ANIMATIONS.md`](../docs/ANIMATIONS.md).

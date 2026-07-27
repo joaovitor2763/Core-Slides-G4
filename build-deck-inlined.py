@@ -23,7 +23,12 @@ import base64
 import json
 import os
 import re
+import subprocess
 import sys
+
+
+ANIMATION_ATTRIBUTE = re.compile(r"\bdata-g4-animation\s*=", re.I)
+ANIMATION_RUNTIME_ATTRIBUTE = re.compile(r"\bdata-g4-animation-runtime\s*=", re.I)
 
 
 def load_b64(path: str) -> str:
@@ -101,6 +106,25 @@ def inline_style(html: str, style_css: str) -> str:
     )
 
 
+def deck_has_animations(slides_dir: str) -> bool:
+    for name in os.listdir(slides_dir):
+        if name.endswith(".html") and re.match(r"^\d{2,3}[-_. ]", name):
+            with open(os.path.join(slides_dir, name)) as file:
+                if ANIMATION_ATTRIBUTE.search(file.read()):
+                    return True
+    return False
+
+
+def validate_animation_contract(slides_dir: str) -> None:
+    if not deck_has_animations(slides_dir):
+        return
+    reconciler = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "reconcile-animations.js")
+    result = subprocess.run(["node", reconciler, "--deck", slides_dir, "--check"], text=True)
+    if result.returncode:
+        print("ERRO: deck animado não está reconciliado. Rode o reconciliador sem --check e tente novamente.", file=sys.stderr)
+        sys.exit(result.returncode)
+
+
 def build_slides_data(slides_dir: str, assets_dir: str, style_css: str) -> list:
     """Carrega cada slide, inlina assets e CSS."""
     data = []
@@ -110,6 +134,13 @@ def build_slides_data(slides_dir: str, assets_dir: str, style_css: str) -> list:
         path = os.path.join(slides_dir, name)
         with open(path) as f:
             html = f.read()
+        if ANIMATION_ATTRIBUTE.search(html) and not ANIMATION_RUNTIME_ATTRIBUTE.search(html):
+            print(
+                f"ERRO: {name} tem animações declarativas sem runtime. "
+                f"Rode: node scripts/reconcile-animations.js --deck {slides_dir}",
+                file=sys.stderr,
+            )
+            sys.exit(1)
         html = inline_assets(html, slides_dir, assets_dir)
         html = inline_style(html, style_css)
         data.append((name, html))
@@ -117,15 +148,13 @@ def build_slides_data(slides_dir: str, assets_dir: str, style_css: str) -> list:
 
 
 def build_deck(slides: list, style_css: str, index_template: str, title: str) -> str:
-    """Constrói o deck-inlined.html."""
+    """Constrói o deck-inlined.html com thumbnails estáticas e apresentação animada."""
 
-    # Inline style.css no parent
     deck = index_template.replace(
         '<link rel="stylesheet" href="style.css" />',
         f'<style>\n{style_css}\n</style>'
     )
 
-    # Substitui o array slides antigo por carregamento via getElementById
     new_slides_js = """const slides = [];
 for (let i = 1; i <= __N__; i++) {
   const el = document.getElementById('slide-' + String(i).padStart(2, '0'));
@@ -133,6 +162,9 @@ for (let i = 1; i <= __N__; i++) {
     try { slides.push(JSON.parse(el.textContent)); }
     catch(e) { console.error('Slide ' + i + ' parse error', e); }
   }
+}
+function g4StaticSlideHtml(html){
+  return String(html).replace(/<html\\b/i, '<html data-g4-render="thumbnail"');
 }""".replace("__N__", str(len(slides)))
 
     start_marker = "const slides = ["
@@ -140,83 +172,72 @@ for (let i = 1; i <= __N__; i++) {
     start_idx = deck.find(start_marker)
     end_idx = deck.find(end_marker, start_idx) + len(end_marker)
     if start_idx < 0 or end_idx <= start_idx:
-        print(f"ERRO: array slides não encontrado no template", file=sys.stderr)
+        print("ERRO: array slides não encontrado no template", file=sys.stderr)
         sys.exit(1)
     deck = deck[:start_idx] + new_slides_js + deck[end_idx:]
 
-    # Monta os <script type="application/json"> no head
     script_blocks = []
     for i, (name, html) in enumerate(slides, 1):
-        payload = json.dumps({"file": name, "html": html}, ensure_ascii=False)
-        # Escapa </script> pra não fechar a tag
-        payload = payload.replace("</script>", "<\\/script>")
-        script_blocks.append(
-            f'<script type="application/json" id="slide-{i:02d}">{payload}</script>'
-        )
+        label = re.sub(r'^\d+[-_. ]*', '', name, flags=re.I)
+        label = re.sub(r'\.html$', '', label, flags=re.I).replace('-', ' ').replace('_', ' ').strip()
+        payload = json.dumps({"file": name, "name": label, "n": i, "html": html}, ensure_ascii=False)
+        payload = re.sub(r"</script", r"<\\/script", payload, flags=re.I)
+        script_blocks.append(f'<script type="application/json" id="slide-{i:02d}">{payload}</script>')
     slides_data = "\n".join(script_blocks)
+    deck = deck.replace("</head>", f"\n<!-- Slides inlined -->\n{slides_data}\n</head>", 1)
 
-    # Insere antes do </head>
-    slide_data_block = f"\n<!-- Slides inlined -->\n{slides_data}\n"
-    deck = deck.replace("</head>", slide_data_block + "</head>", 1)
+    # Cards e previews nunca executam a sequência: recebem um marcador estático no srcdoc.
+    deck = re.sub(
+        r"ifr\.src\s*=\s*(?:g4ThumbnailUrl\(s\.file\)|s\.file);",
+        "ifr.setAttribute('srcdoc', g4StaticSlideHtml(s.html));",
+        deck
+    )
+    if '<iframe src="${s.file}" scrolling="no"></iframe>' in deck:
+        deck = deck.replace(
+            '<iframe src="${s.file}" scrolling="no"></iframe>',
+            '<iframe scrolling="no"></iframe>'
+        )
+        deck = deck.replace(
+            "    grid.appendChild(a);",
+            "    const g4CardFrame = a.querySelector('iframe');\n"
+            "    g4CardFrame.setAttribute('srcdoc', g4StaticSlideHtml(s.html));\n"
+            "    grid.appendChild(a);",
+            1
+        )
 
-    # Substitui o template de cards (template literal) por DOM manipulation
-    old_cards_block = """  slides.forEach(s => {
-    const a = document.createElement('a');
-    a.className = 'card';
-    a.href = s.file;
-    a.innerHTML = `
-      <div class="frame">
-        <iframe src="${s.file}" scrolling="no"></iframe>
-      </div>
-      <div class="info">
-        <span class="num">${String(s.n).padStart(2,'0')}</span>
-        <span class="name">${s.name}</span>
-        <span class="open">Abrir ↗</span>
-      </div>`;
-    grid.appendChild(a);
-  });"""
+    # Apresentação principal continua animada; o runtime conversa com o bridge do passador.
+    deck = re.sub(
+        r"frame\.src\s*=\s*slides\[idx\]\.file;",
+        "frame.setAttribute('srcdoc', slides[idx].html);",
+        deck
+    )
 
-    new_cards_block = """  slides.forEach(s => {
-    const a = document.createElement('a'); a.className = 'card'; a.href = '#' + s.file;
-    a.addEventListener('click', (e) => { e.preventDefault(); loadFromCard(s); });
-    const frame = document.createElement('div'); frame.className = 'frame';
-    const ifr = document.createElement('iframe');
-    ifr.setAttribute('srcdoc', s.html); ifr.setAttribute('scrolling', 'no');
-    frame.appendChild(ifr); a.appendChild(frame);
-    const info = document.createElement('div'); info.className = 'info';
-    const num = document.createElement('span'); num.className = 'num';
-    num.textContent = s.file.replace(/^[0-9]+-/, '').replace(/\\.html$/, '').split('-')[0];
-    info.appendChild(num);
-    const name = document.createElement('span'); name.className = 'name';
-    name.textContent = s.file.replace(/^[0-9]+-/, '').replace(/\\.html$/, '').replace(/-/g, ' ').trim();
-    info.appendChild(name);
-    const open = document.createElement('span'); open.className = 'open'; open.textContent = 'Abrir ↗';
-    info.appendChild(open); a.appendChild(info);
-    grid.appendChild(a);
-  });"""
-    if old_cards_block in deck:
-        deck = deck.replace(old_cards_block, new_cards_block)
+    # Presenter: previews estáticas, tela do público animada.
+    deck = re.sub(
+        r"presenterCurrentFrame\.src\s*=\s*(?:g4ThumbnailUrl\()?slides\[idx\]\.file\)?;",
+        "presenterCurrentFrame.setAttribute('srcdoc', g4StaticSlideHtml(slides[idx].html));",
+        deck
+    )
+    deck = re.sub(
+        r"presenterNextFrame\.src\s*=\s*(?:g4ThumbnailUrl\()?slides\[next\]\.file\)?;",
+        "presenterNextFrame.setAttribute('srcdoc', g4StaticSlideHtml(slides[next].html));",
+        deck
+    )
+    deck = re.sub(
+        r"audienceFrame\.src\s*=\s*slideUrl\(idx\);",
+        "audienceFrame.setAttribute('srcdoc', slides[idx].html);",
+        deck
+    )
 
-    # Reescreve a função load pra usar srcdoc em vez de src
-    old_load = """  function load(i){
-    idx = (i + slides.length) % slides.length;
-    frame.src = slides[idx].file;
-    counter.innerHTML = `<b>${String(idx+1).padStart(2,'0')}</b> / ${slides.length}`;
-  }"""
-    new_load = """  function load(i){
-    idx = (i + slides.length) % slides.length;
-    frame.setAttribute('srcdoc', slides[idx].html);
-    counter.innerHTML = `<b>${String(idx+1).padStart(2,'0')}</b> / ${slides.length}`;
-    setTimeout(fitPresent, 100);
-  }
-  function loadFromCard(s){
-    const i = slides.findIndex(x => x.file === s.file);
-    if (i >= 0) load(i);
-  }"""
-    deck = deck.replace(old_load, new_load)
-    deck = deck.replace("frame.src=''", "frame.setAttribute('srcdoc', '')")
+    # Evita que src='' carregue o próprio deck dentro do iframe no arquivo self-contained.
+    deck = deck.replace("frame.src=''", "frame.removeAttribute('srcdoc')")
+    deck = deck.replace("presenterCurrentFrame.src = ''", "presenterCurrentFrame.removeAttribute('srcdoc')")
+    deck = deck.replace("presenterNextFrame.src = ''", "presenterNextFrame.removeAttribute('srcdoc')")
 
-    # Centraliza o frame no modo apresentação
+    # Compatibilidade com o passador legacy.
+    deck = deck.replace("frame.src = slides[idx].file;", "frame.setAttribute('srcdoc', slides[idx].html);")
+    deck = deck.replace("frame.src=''", "frame.removeAttribute('srcdoc')")
+
     old_fit = """  function fitPresent(){
     const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
     frame.style.transform = `scale(${s})`;
@@ -227,24 +248,14 @@ for (let i = 1; i <= __N__; i++) {
     frame.style.transform = `translate(-50%, -50%) scale(${s})`;
   }"""
     deck = deck.replace(old_fit, new_fit)
-
-    # Adiciona transform-origin no .present iframe
-    old_css = """  .present iframe {
-    width: 1600px; height: 900px;
-    border: 0;
-    flex-shrink: 0;
-  }"""
-    new_css = """  .present iframe {
-    width: 1600px; height: 900px;
-    border: 0;
-    flex-shrink: 0;
-    transform-origin: center center;
-  }"""
-    deck = deck.replace(old_css, new_css)
-
-    # Atualiza o título
     deck = re.sub(r"<title>[^<]+</title>", f"<title>{title}</title>", deck, count=1)
 
+    unresolved = []
+    for pattern in [r"ifr\.src\s*=\s*s\.file", r"src=[\"']\$\{s\.file\}", r"frame\.src\s*=\s*slides\[idx\]", r"audienceFrame\.src\s*=\s*slideUrl"]:
+        if re.search(pattern, deck): unresolved.append(pattern)
+    if unresolved:
+        print(f"ERRO: passador contém referências externas não convertidas: {unresolved}", file=sys.stderr)
+        sys.exit(1)
     return deck
 
 
@@ -267,6 +278,7 @@ def main():
     with open(args.index) as f:
         index_template = f.read()
 
+    validate_animation_contract(args.slides)
     print(f"Carregando slides de {args.slides}...")
     slides = build_slides_data(args.slides, args.assets, style_css)
     print(f"  {len(slides)} slides carregados")

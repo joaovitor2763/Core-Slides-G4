@@ -1,0 +1,13 @@
+{
+  "name": "core-slides-g4",
+  "version": "1.0.0",
+  "private": true,
+  "description": "G4 HTML slide templates, animation runtime and deck build tools.",
+  "scripts": {
+    "test": "node --test",
+    "animations:check": "node scripts/reconcile-animations.js --help"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

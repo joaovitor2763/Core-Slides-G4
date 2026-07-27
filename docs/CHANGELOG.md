@@ -1,5 +1,16 @@
 # Changelog — Core Slides G4
 
+## Animações editáveis — 2026-07-27
+
+- Contrato `data-g4-animation-*` compatível com o G4 Slide Editor, documentado em `docs/ANIMATIONS.md`.
+- Runtime canônico com ida/volta, `on-click`, `with-previous`, reduced motion, thumbnails estáticas e bridge pai ↔ iframe.
+- Passadores oficiais e variantes de identidade atualizados; presenter usa previews estáticas e mantém a tela do público animada.
+- `scripts/reconcile-animations.js` normaliza schema, preserva configurações existentes, renumera ordem, adiciona links e injeta runtime idempotente.
+- Política de conflito para elementos que já usam animação CSS, `translate`, `scale` ou `clip-path`; wrappers só podem ser planejados, nunca automáticos.
+- `build-deck-inlined.py` agora diferencia HTML estático/animado, valida o contrato e escapa blocos JSON com segurança case-insensitive.
+- `scripts/prepare-pdf-slide.py` remove scripts e força o estado final por efeito, mantendo um HTML/PDF isolado por slide.
+- Testes unitários e de integração cobrem timeline, scanner HTML, idempotência, passadores, build self-contained e PDF.
+
 ## Identity variants — 2026-07-14
 
 **Três skins completas sobre as coleções oficiais Órbita.** Cada pasta replica `templates-short-deck`, `templates-expanded-deck` e `deck-frameworks`, preservando os tipos de slide e adaptando o sistema visual à unidade de negócio.

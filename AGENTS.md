@@ -59,6 +59,17 @@ Nunca editar/criar vários slides em lote. Nunca confiar em screenshot headless 
 
 ---
 
+## Animações editáveis
+
+- Contrato e fonte de verdade: [`docs/ANIMATIONS.md`](docs/ANIMATIONS.md).
+- Use exclusivamente `data-g4-animation-*` para entradas editáveis no G4 Slide Editor; não crie runtime ou keyframes ad hoc.
+- Se o elemento já tem metadados G4, preserve e altere a configuração existente — nunca duplique.
+- Se o mesmo nó já usa `animation`, `translate`, `scale` ou `clip-path`, separe o movimento nativo e a entrada G4 em camadas planejadas. Wrapper automático é proibido porque pode quebrar grid/flex/absolute positioning.
+- Depois de editar fora do editor, rode `node scripts/reconcile-animations.js --deck <deck>` e depois `--check`.
+- Thumbnails e previews são sempre estáticos; apresentação e tela do público são animadas.
+- PDF sempre força o estado final e remove scripts com `scripts/prepare-pdf-slide.py`.
+- A ordem visual e a narrativa devem continuar legíveis sem animação.
+
 ## Paleta (style.css)
 
 ### Light mode (default)
@@ -339,6 +350,7 @@ artifacts/
 - **Passador de slides** (exemplo/base do build): `examples/index.html`
 - **Como publicar**: `docs/PUBLISH.md`
 - **Como exportar PDF**: `docs/EXPORT-PDF.md`
+- **Contrato de animações**: `docs/ANIMATIONS.md`
 - **Como customizar templates**: `docs/CUSTOMIZE.md`
 - **Changelog**: `docs/CHANGELOG.md`
 - **Projeto**: `Aulas G4 - IA` (`project_c1402fb9-6848-4cea-9fef-489da1fbf7fe`)

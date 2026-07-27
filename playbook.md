@@ -27,6 +27,23 @@ Quando o deck ficar pronto, **inline tudo num único HTML de ≤5MB** e publique
 
 ---
 
+## 1B. Movimento e apresentação
+
+Animações de entrada são opcionais e declarativas. Use `data-g4-animation-*`, reconcilie o deck antes de apresentar/publicar e preserve a leitura do slide no estado estático.
+
+Três níveis úteis:
+
+- **none** — deck estático ou distribuição prioritariamente em PDF;
+- **subtle** — `fade`/`fade-up` em 2–4 blocos, padrão recomendado;
+- **explainer** — sequência pedagógica com `on-click` e `with-previous`.
+
+Se o elemento já tem animação G4, edite a configuração existente. Se possui animação CSS própria, não sobreponha no mesmo nó: planeje uma camada separada e valide o computed style. O contrato completo, triggers, conflitos, passador e QA estão em [`docs/ANIMATIONS.md`](docs/ANIMATIONS.md).
+
+```bash
+node scripts/reconcile-animations.js --deck ./meu-deck
+node scripts/reconcile-animations.js --deck ./meu-deck --check
+```
+
 ## 2. As 3 famílias de fonte (papéis distintos)
 
 ```

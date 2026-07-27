@@ -47,7 +47,12 @@ cp templates-short-deck/06-grafico-barras.html meu-slide.html
 # 5. Valide visualmente
 open meu-slide.html
 
-# 6. Publique (opcional)
+# 6. Se houver animações, reconcilie e valide
+node scripts/reconcile-animations.js --deck ./meu-deck
+node scripts/reconcile-animations.js --deck ./meu-deck --check
+
+# 7. Publique (opcional)
+#   - Animações: docs/ANIMATIONS.md
 #   - PDF: docs/EXPORT-PDF.md (Chrome headless, 1 slide por vez)
 ```
 
@@ -91,6 +96,7 @@ Cada template é um arquivo `.html` único e auto-contido. A estrutura é sempre
 - `data-section="..."` é só metadado, **não renderiza nada**. O único kicker visível é o `.eyebrow` do título.
 - **Use tokens do `style.css`** (`var(--bg)`, `var(--gold)`, `var(--text-1)` etc.), nunca hex de texto direto.
 - **1 accent por slide** (gold com parcimônia). Sem emoji. Sem `vw/vh`.
+- **Animação é declarativa e opcional**: use `data-g4-animation-*`; preserve configurações existentes e nunca sobreponha movimento CSS incompatível no mesmo nó. Veja [`docs/ANIMATIONS.md`](docs/ANIMATIONS.md).
 
 Detalhes completos por template (anatomia, quando NÃO usar, customização): [`templates-short-deck/GUIA.md`](templates-short-deck/GUIA.md), [`templates-expanded-deck/GUIA.md`](templates-expanded-deck/GUIA.md) ou [`deck-frameworks/GUIA.md`](deck-frameworks/GUIA.md).
 
