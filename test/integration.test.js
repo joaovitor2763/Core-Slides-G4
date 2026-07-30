@@ -18,7 +18,7 @@ test("all maintained passadores contain bridge and static thumbnail URLs", () =>
     "examples/index.html", "templates-short-deck/index.html", "templates-expanded-deck/index.html",
     "deck-frameworks/index.html", "templates-column/index.html"
   ];
-  for (const identity of ["id-next", "id-scale", "id-club"]) {
+  for (const identity of ["id-next", "id-scale", "id-club", "id-primo"]) {
     for (const collection of ["templates-short-deck", "templates-expanded-deck", "deck-frameworks"]) {
       targets.push(`${identity}/${collection}/index.html`);
     }

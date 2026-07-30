@@ -2,7 +2,9 @@
 
 > **Três decks, uma linguagem.** Para a geração ATUAL — **`templates-short-deck/` (52)**, **`templates-expanded-deck/` (109)** e **`deck-frameworks/` (biblioteca especializada)**, todos na linguagem visual "Órbita" — a source of truth dos tokens, padrões de código, catálogo e QA é a `GUIA.md` de cada pasta. Este `AGENTS.md` continua sendo a referência firme para regras compartilhadas + acervo legacy.
 >
-> **Variantes de identidade**: `id-next/`, `id-scale/` e `id-club/` clonam as três coleções oficiais e aplicam, respectivamente, as identidades G4 Next, G4 Scale e G4 Club. A geometria e a finalidade dos templates continuam equivalentes; mudam tokens, tipografia, logos, backgrounds, motivos gráficos e alguns overrides locais. Para editar uma variante, preserve o conjunto da própria pasta (`HTML + style.css + assets`) e leia primeiro o `README.md` daquele `id-*`.
+> **Variantes de identidade**: `id-next/`, `id-scale/`, `id-club/` e `id-primo/` clonam as três coleções oficiais e aplicam, respectivamente, as identidades G4 Next, G4 Scale, G4 Club e Lucro 2X (G4 + Grupo Primo). A geometria e a finalidade dos templates continuam equivalentes; mudam tokens, tipografia, logos, backgrounds, motivos gráficos e alguns overrides locais. Para editar uma variante, preserve o conjunto da própria pasta (`HTML + style.css + assets`) e leia primeiro o `README.md` daquele `id-*`.
+>
+> **Regra específica `id-primo/`**: Montserrat ExtraBold/Italic é exclusiva dos displays (`.h-serif`), Manrope serve corpo/números e Libre Baskerville (`--quote`/`--serif`) serve microcopy editorial e itálicos. Backgrounds e overlays topográficos são azuis por padrão. Somente `01-capa`, `02-divisor` e `03-mentor` podem usar foco dourado no background, sempre sobre o mesmo campo topográfico de tela inteira com máscara orgânica — nunca como PNG parcial ou retângulo com borda visível. Gold continua permitido como accent de texto, dado e componente.
 >
 > **Localização dos templates**: `templates-short-deck/`, `templates-expanded-deck/`, `deck-frameworks/` e as três pastas `id-*` vão no `git clone`. `templates-legacy/` e `templates-column/` são gitignored (acervo congelado / skin opcional, local-only). Veja `README.md` → *The three official decks* e *Identity variants*.
 
@@ -343,7 +345,7 @@ artifacts/
 - **Catálogo canônico de 52 templates Órbita (curto)**: `templates-short-deck/` (local — vide README) + [`templates-short-deck/GUIA.md`](templates-short-deck/GUIA.md)
 - **Catálogo canônico de 109 templates Órbita (expandido)**: `templates-expanded-deck/` (local — vide README) + [`templates-expanded-deck/GUIA.md`](templates-expanded-deck/GUIA.md)
 - **Biblioteca especializada de frameworks Órbita**: `deck-frameworks/` + [`deck-frameworks/GUIA.md`](deck-frameworks/GUIA.md)
-- **Variantes completas de identidade**: [`id-next/README.md`](id-next/README.md), [`id-scale/README.md`](id-scale/README.md) e [`id-club/README.md`](id-club/README.md)
+- **Variantes completas de identidade**: [`id-next/README.md`](id-next/README.md), [`id-scale/README.md`](id-scale/README.md), [`id-club/README.md`](id-club/README.md) e [`id-primo/README.md`](id-primo/README.md)
 - **Acervo v4 (48 templates hairline, congelado)**: `templates-legacy/`
 - **Catálogo navegável** (grid com filtro por categoria + toggle light/dark): `examples/catalog.html` — abrir via servidor local (`python3 -m http.server` na raiz) por causa dos iframes
 - **Playbook narrativo** (prosa + exemplos): `playbook.md` (mesma pasta)

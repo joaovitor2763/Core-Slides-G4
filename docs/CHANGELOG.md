@@ -1,5 +1,16 @@
 # Changelog — Core Slides G4
 
+## Lucro 2X · G4 + Grupo Primo — 2026-07-30
+
+- Nova variante completa `id-primo/`, clonada da estrutura do `id-next/` para as coleções curta, expandida e frameworks.
+- Skin baseada no PPTX oficial e no Figma Lucro 2X: near-black `#0A101C`, bronze `#BC9164`, gold G4, branco e azul de apoio.
+- Montserrat ExtraBold/Italic nos displays, Manrope em corpo/números e Libre Baskerville em quotes editoriais.
+- Lockup oficial G4 + Grupo Primo, motivo topográfico, backgrounds próprios e helpers de gradiente/fade de imagem.
+- Topografia azul como regra geral; foco dourado orgânico permitido somente em capa, divisor e mentor, sempre com máscara full-canvas sem costuras.
+- Papéis tipográficos separados: Montserrat em displays, Manrope no corpo/números e Libre Baskerville em microcopy editorial/itálicos.
+- Ajustes de overflow, fonte e posicionamento nos layouts 18, 36, 37, 43, 48 e 62, replicados entre coleções equivalentes.
+- Passadores, integração, documentação e testes atualizados para reconhecer `id-primo`.
+
 ## Animações editáveis — 2026-07-27
 
 - Contrato `data-g4-animation-*` compatível com o G4 Slide Editor, documentado em `docs/ANIMATIONS.md`.

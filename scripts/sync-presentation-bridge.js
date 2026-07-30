@@ -14,7 +14,7 @@ const targets = [
   "deck-frameworks/index.html",
   "templates-column/index.html"
 ];
-for (const identity of ["id-next", "id-scale", "id-club"]) {
+for (const identity of ["id-next", "id-scale", "id-club", "id-primo"]) {
   for (const collection of ["templates-short-deck", "templates-expanded-deck", "deck-frameworks"]) {
     targets.push(`${identity}/${collection}/index.html`);
   }

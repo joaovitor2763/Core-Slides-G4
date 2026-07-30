@@ -21,6 +21,7 @@ The three official collections also have complete **visual identity variants**. 
 | **G4 Next** | [`id-next/`](id-next/README.md) | Deep petroleum, wine accent and Next armillary assets | [`id-next/templates-short-deck/index.html`](id-next/templates-short-deck/index.html) |
 | **G4 Scale** | [`id-scale/`](id-scale/README.md) | Petroleum blue, punctual ruby and vertical fringe motifs | [`id-scale/templates-short-deck/index.html`](id-scale/templates-short-deck/index.html) |
 | **G4 Club** | [`id-club/`](id-club/README.md) | Near-black navy, brand gold and CLUB letterpress backgrounds | [`id-club/templates-short-deck/index.html`](id-club/templates-short-deck/index.html) |
+| **Lucro 2X · G4 + Grupo Primo** | [`id-primo/`](id-primo/README.md) | Near-black, blue topography, geometric italic displays; organic gold background only on cover/divider/mentor | [`id-primo/templates-short-deck/index.html`](id-primo/templates-short-deck/index.html) |
 
 Use the root collections for the default **Órbita** identity. Use an `id-*` collection when the deck belongs to that business unit; copy templates only from within the same identity so its `style.css`, HTML overrides and `assets/` stay aligned. Do not treat these folders as extra layout libraries: they are branded clones of the same three canonical collections.
 
@@ -314,6 +315,7 @@ python3 build-deck-inlined.py --slides meu-deck/slides --assets meu-deck/assets 
 - **Identidade G4 Next** → [`id-next/README.md`](id-next/README.md)
 - **Identidade G4 Scale** → [`id-scale/README.md`](id-scale/README.md)
 - **Identidade G4 Club** → [`id-club/README.md`](id-club/README.md)
+- **Identidade Lucro 2X · G4 + Grupo Primo** → [`id-primo/README.md`](id-primo/README.md)
 
 ---
 

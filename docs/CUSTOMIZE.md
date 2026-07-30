@@ -15,8 +15,18 @@ A raiz contém a identidade padrão **Órbita**. Para decks de unidades específ
 | G4 Next | `id-next/` | [`id-next/README.md`](../id-next/README.md) |
 | G4 Scale | `id-scale/` | [`id-scale/README.md`](../id-scale/README.md) |
 | G4 Club | `id-club/` | [`id-club/README.md`](../id-club/README.md) |
+| Lucro 2X · G4 + Grupo Primo | `id-primo/` | [`id-primo/README.md`](../id-primo/README.md) |
 
 Depois de escolher a identidade, permaneça dentro dela: copie o HTML da coleção desejada e mantenha o `style.css` e os `assets/` da mesma pasta. Embora as variantes clonem os layouts oficiais, elas também contêm overrides por slide; trocar apenas a folha de estilo ou misturar assets entre identidades pode produzir contraste, logo e background incorretos.
+
+### Regra especial da identidade `id-primo`
+
+- Displays: Montserrat ExtraBold/Italic; corpo e números: Manrope; editorial/itálicos auxiliares: Libre Baskerville.
+- Topografia de background e overlays: azul em todos os slides por padrão.
+- Exceções com foco dourado orgânico: apenas `01-capa`, `02-divisor` e `03-mentor`.
+- Nas exceções, azul e dourado usam o mesmo campo topográfico full-canvas com máscara elíptica difusa. Não sobreponha imagens parciais: elas revelam cortes retangulares.
+- Gold fora dessas exceções fica restrito a texto, dados, linhas e componentes de destaque.
+- Ao portar layouts densos para Montserrat/Manrope, recalcule altura de texto e valide cards, labels mono e stacks absolutos; os slides 18, 36, 37, 43, 48 e 62 são as referências já corrigidas.
 
 Exemplo:
 
