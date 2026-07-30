@@ -10,6 +10,7 @@
 - Papéis tipográficos separados: Montserrat em displays, Manrope no corpo/números e Libre Baskerville em microcopy editorial/itálicos.
 - Ajustes de overflow, fonte e posicionamento nos layouts 18, 36, 37, 43, 48 e 62, replicados entre coleções equivalentes.
 - Passadores, integração, documentação e testes atualizados para reconhecer `id-primo`.
+- Skill `g4-slides` atualizada e publicada no G4 OS Marketplace como versão 10, com seleção de identidades e regras específicas do `id-primo`.
 
 ## Animações editáveis — 2026-07-27
 
