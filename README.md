@@ -12,6 +12,14 @@
 
 > **Decisão prática:** comece em `short-deck`. Use `expanded-deck` quando faltar um layout operacional específico; use `deck-frameworks` quando o centro do slide for um modelo ou ferramenta visual.
 
+## Special-format collections
+
+| Collection | Canvas | Use it for |
+|---|---:|---|
+| **[`G4-PB/`](G4-PB/README.md)** | **5120 × 896** | G4 Pelo Brasil — apresentações e painéis ultrawide com identidade territorial. |
+
+`G4-PB/` é uma coleção de formato especial, não uma skin 16:9. Ela possui `index.html`, `style.css`, assets e contrato de escala próprios. Não misture suas dimensões com as bibliotecas Órbita.
+
 ## Identity variants
 
 The three official collections also have complete **visual identity variants**. Each `id-*` folder mirrors `templates-short-deck`, `templates-expanded-deck` and `deck-frameworks`: the slide structure and content model remain compatible, while typography, palette, logos, backgrounds and decorative assets follow the selected brand.

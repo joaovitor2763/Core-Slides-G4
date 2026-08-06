@@ -17,6 +17,8 @@ A raiz contém a identidade padrão **Órbita**. Para decks de unidades específ
 | G4 Club | `id-club/` | [`id-club/README.md`](../id-club/README.md) |
 | Lucro 2X · G4 + Grupo Primo | `id-primo/` | [`id-primo/README.md`](../id-primo/README.md) |
 
+Para destinos ultrawide G4 Pelo Brasil, use a coleção especial [`G4-PB/`](../G4-PB/README.md), com canvas 5120 × 896. Ela não é uma skin 16:9 e não deve herdar dimensões das coleções Órbita.
+
 Depois de escolher a identidade, permaneça dentro dela: copie o HTML da coleção desejada e mantenha o `style.css` e os `assets/` da mesma pasta. Embora as variantes clonem os layouts oficiais, elas também contêm overrides por slide; trocar apenas a folha de estilo ou misturar assets entre identidades pode produzir contraste, logo e background incorretos.
 
 ### Regra especial da identidade `id-primo`
