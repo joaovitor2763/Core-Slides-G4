@@ -6,7 +6,9 @@
 >
 > **Regra específica `id-primo/`**: Montserrat ExtraBold/Italic é exclusiva dos displays (`.h-serif`), Manrope serve corpo/números e Libre Baskerville (`--quote`/`--serif`) serve microcopy editorial e itálicos. Backgrounds e overlays topográficos são azuis por padrão. Somente `01-capa`, `02-divisor` e `03-mentor` podem usar foco dourado no background, sempre sobre o mesmo campo topográfico de tela inteira com máscara orgânica — nunca como PNG parcial ou retângulo com borda visível. Gold continua permitido como accent de texto, dado e componente.
 >
-> **Localização dos templates**: `templates-short-deck/`, `templates-expanded-deck/`, `deck-frameworks/` e as três pastas `id-*` vão no `git clone`. `templates-legacy/` e `templates-column/` são gitignored (acervo congelado / skin opcional, local-only). Veja `README.md` → *The three official decks* e *Identity variants*.
+> **Localização dos templates**: `templates-short-deck/`, `templates-expanded-deck/`, `deck-frameworks/`, as pastas `id-*` e a coleção especial `G4-PB/` vão no `git clone`. `templates-legacy/` e `templates-column/` são gitignored (acervo congelado / skin opcional, local-only). Veja `README.md` → *The three official decks*, *Special-format collections* e *Identity variants*.
+>
+> **Regra específica `G4-PB/`**: canvas ultrawide fixo **5120 × 896**. Use apenas para a identidade G4 Pelo Brasil e destinos 40:7. O passador, os iframes e o `fit()` devem calcular escala com 5120/896; não portar automaticamente o contrato 1600 × 900 das bibliotecas Órbita.
 
 > **Source of truth** para construção e edição de slides HTML G4 — aulas, apresentações, pitches e frameworks.
 > Reúne o que foi aprendido em: `260614-awake-grove` (20 templates), `260615-sunny-dolphin` (29 slides Academia de IA), `260615-awake-creek` (PDF export) e `260623-misty-lake` (29 slides Gestão e Estratégia).
