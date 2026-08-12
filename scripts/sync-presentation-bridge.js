@@ -19,7 +19,6 @@ for (const identity of ["id-next", "id-scale", "id-club", "id-primo"]) {
     targets.push(`${identity}/${collection}/index.html`);
   }
 }
-
 function patch(file) {
   let html = fs.readFileSync(file, "utf8");
   html = html.replace(/\s*<script\b[^>]*data-g4-presentation-bridge=["']1["'][^>]*>[\s\S]*?<\/script\s*>\s*/gi, "\n");

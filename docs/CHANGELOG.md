@@ -1,5 +1,12 @@
 # Changelog — Core Slides G4
 
+## Tipografia e labels — 2026-08-11
+
+- Órbita, Next, Scale e Club passam a usar Libre Baskerville nos títulos editoriais e Manrope em corpo, números e labels; IBM Plex Mono fica restrita a eixos, códigos, IDs e períodos.
+- `id-primo` preserva Montserrat ExtraBold/Italic nos displays, com Libre Baskerville em quotes/microcopy editorial e Manrope no restante da linguagem textual.
+- Escala recalibrada (`eyebrow` 13px, label/chip 12–13px, lede 21px, body 18px, small 14px) e limites recomendados para capa, divisor e mentor.
+- Pills passam a representar apenas estado, seleção, duração ou nó estrutural; metadados, categorias, fontes, credenciais e deltas usam labels simples. Capas deixam de exibir eyebrow e bloco de metadados.
+
 ## Lucro 2X · G4 + Grupo Primo — 2026-07-30
 
 - Nova variante completa `id-primo/`, clonada da estrutura do `id-next/` para as coleções curta, expandida e frameworks.

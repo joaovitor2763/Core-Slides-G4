@@ -4,7 +4,8 @@ Clone das três coleções (`templates-short-deck`, `templates-expanded-deck`, `
 com o esquema visual do **G4 Club** (extraído de `NÃO EDITAR_G4CLUB_TEMPLATE.pptx`):
 identidade escura e sóbria — navy quase-preto + gold da marca.
 
-- **Fontes**: Libre Baskerville (display serif) + Manrope (corpo e números). IBM Plex Mono nos labels.
+- **Fontes**: Libre Baskerville nos títulos editoriais; Manrope no corpo, números e labels; IBM Plex Mono somente em eixos, códigos, IDs e períodos.
+- **Escala e componentes**: capa 88–92px, divisor 72–76px, mentor 80–88px; `lede` 21px, body 18px, small 14px, eyebrow 13px e label/chip 12–13px. Pills só para estado, seleção, duração ou nó estrutural; capas não levam eyebrow nem metadados visíveis.
 - **Paleta**: navy quase-preto `#121722/#101823` como dark, paper da base nos slides claros,
   e **gold** como accent único (`--gold-300 #CAA977 · --gold-500 #B9915B · --gold-700 #8F6A3F`).
   No claro o accent usa o tom fundo `#8F6A3F` (contraste); no dark, o gold da marca `#B9915B`
@@ -15,7 +16,7 @@ identidade escura e sóbria — navy quase-preto + gold da marca.
   O arco orgânico `.armilar` foi recolorido em gradiente gold.
 - **Itálico serif**: sempre gold (`#8F6A3F` no claro, `#CAA977` no dark).
 - **Logo**: `assets/g4club-logo.png` (texto claro + armilar gold — fundos escuros).
-- **Cache-bust**: todos os HTML usam `style.css?v=club1`.
+- **Cache-bust**: todos os HTML usam `style.css?v=20260811-fonts-labels`.
 
 Slides-herói (capa, divisor, mentor, encerramento, quote mínima) usam `#121722` +
 ghost CLUB via `style` inline no `<article>` (atributo `data-next-bg` mantido como marcador).

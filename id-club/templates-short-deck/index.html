@@ -5,17 +5,19 @@
 <title>Core Slides G4 · v5 Órbita</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root{
     --navy-700:#001525; --navy-600:#001A2D;
     --gold:#C9A05C; --gold-dim:rgba(201,160,92,.14); --gold-border:rgba(201,160,92,.36);
     --text-1:#F2F6F9; --text-2:#C3D3DD; --text-3:#7E99AB;
     --border:rgba(255,255,255,.09); --border-2:rgba(255,255,255,.16);
-    --serif:'Playfair Display',Georgia,serif;
-    --sans:'IBM Plex Sans',system-ui,sans-serif;
-    --mono:'IBM Plex Mono',ui-monospace,monospace;
-    --num:'Space Grotesk',var(--sans);
+    --serif:'Libre Baskerville',Georgia,serif;
+    --sans:'Manrope',system-ui,sans-serif;
+    --label:'Manrope',system-ui,sans-serif;
+    --tech:'IBM Plex Mono',ui-monospace,monospace;
+    --mono:var(--tech);
+    --num:'Manrope',var(--sans);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--navy-700);color:var(--text-1);font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -27,7 +29,7 @@
   .head .brand img{height:36px}
   .head h1{font-family:var(--serif);font-weight:500;font-size:44px;letter-spacing:-.02em;line-height:1}
   .head h1 em{font-style:italic;color:var(--gold);font-weight:400}
-  .head .meta{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3)}
+  .head .meta{font-family:var(--label);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
 
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
   @media(max-width:1200px){.grid{grid-template-columns:repeat(2,1fr)}}
@@ -39,7 +41,7 @@
   .card .frame{width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;background:#0d1116}
   .card .frame iframe{width:1600px;height:900px;border:0;transform-origin:top left;pointer-events:none}
   .card .info{padding:16px 20px;display:flex;align-items:center;gap:14px;
-    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+    font-family:var(--label);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
   .card .num{color:var(--gold)}
   .card .name{color:var(--text-2);flex:1}
   .card .open{color:var(--text-3)}

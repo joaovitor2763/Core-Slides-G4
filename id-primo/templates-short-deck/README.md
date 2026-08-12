@@ -4,12 +4,14 @@ O **deck curto Lucro 2X · G4 + Grupo Primo**: 52 templates com a geometria da b
 
 ## Identidade `id-primo`
 
-- **Displays**: Montserrat ExtraBold/Italic (`.h-serif`); **corpo e números**: Manrope; **microcopy editorial e itálicos**: Libre Baskerville; labels técnicas: IBM Plex Mono.
+- **Displays**: Montserrat ExtraBold/Italic (`.h-serif`); **quotes e microcopy editorial**: Libre Baskerville; **corpo, números e labels**: Manrope; IBM Plex Mono somente em eixos, códigos, IDs e períodos.
+- **Escala**: `lede` 21px · body 18px · small 14px · eyebrow 13px · label/chip 12–13px. Displays podem passar de 92px quando a geometria Primo pedir, mas precisam ser documentados e validados sem overflow.
 - **Paleta**: near-black `#0A101C`, branco `#FFFFFF`, paper `#F5F4F3`, azul topográfico `#2E71A0`, bronze `#BC9164` e gold G4 `#B9915B`.
 - **Backgrounds/overlays**: topografia azul em todos os slides por padrão. Foco dourado orgânico somente em `01-capa`, `02-divisor` e `03-mentor`.
 - **Regra anti-costura**: nas três exceções, azul e dourado compartilham o mesmo campo topográfico full-canvas com máscara elíptica difusa. Nunca aplique um PNG dourado parcial sobre o fundo.
 - **Gold** fora dessas exceções: apenas em texto, dados, linhas e componentes de destaque.
-- **Densidade**: Montserrat/Manrope ocupam métricas diferentes da base; valide cards, labels mono e stacks absolutos em navegador real. Os slides 18, 36, 37, 43 e 48 já incorporam os ajustes de referência.
+- **Labels e pills**: metadado, categoria, fonte, credencial e delta ficam em labels simples; pills só para estado, seleção, duração ou nó estrutural. Capas não levam eyebrow nem bloco de metadados.
+- **Densidade**: Montserrat/Manrope ocupam métricas diferentes da base; valide cards, labels e stacks absolutos em navegador real. Os slides 18, 36, 37, 43 e 48 já incorporam os ajustes de referência.
 
 **Guia completo de uso/edição (para humanos e IAs): [GUIA.md](GUIA.md)** — tokens, padrões de código, catálogo slide a slide e checklist de QA.
 
@@ -26,19 +28,19 @@ Funciona direto via `file://` — slides e index no mesmo diretório.
 
 | # | Slide | Modo |
 |---|-------|------|
-| 01 | Capa (rings + grain + serif hero) | dark |
+| 01 | Capa (rings + grain + display Montserrat) | dark |
 | 02 | Divisor de capítulo (ghost gigante) | dark |
-| 03 | Mentor (nome serif 110px + retrato) | dark |
+| 03 | Mentor (nome display Montserrat calibrado + retrato) | dark |
 | 04 | Quote editorial + dado que valida | light |
 | 05 | Agenda (item atual em gold) | light |
 | 06 | Gráfico de barras (surface + barra gradient) | light |
 | 07 | Gráfico de linha (SVG curvo + área) | light |
 | 08 | Donut + legenda em mini-cards | light |
-| 09 | Stats 4× com eco ghost e chips de tendência | light |
+| 09 | Stats 4× com eco ghost e labels de tendência | light |
 | 10 | Antes × depois (card gold elevado) | light |
 | 11 | Bento (hero 3,4× + células vidro) | dark |
-| 12 | Método em 4 passos (números serif) | light |
-| 13 | Imagem hero rotacionada com chip flutuante | dark |
+| 12 | Método em 4 passos (números Manrope) | light |
+| 13 | Imagem hero rotacionada com pill de estado | dark |
 | 14 | Tabela de decisão (coluna recomendada) | light |
 | 15 | Funil (pills decrescentes + card taxa) | dark |
 | 16 | Encerramento (quote + CTA pill) | dark |
@@ -79,9 +81,9 @@ Funciona direto via `file://` — slides e index no mesmo diretório.
 | 51 | Conceito + imagem (blocos + ilustração 3:4) | light |
 | 52 | Exercício prático (grade de passos + tempo total) | light |
 
-**Nota do topo**: o `data-section` é só metadado — NÃO renderiza nada. O único kicker visível é o `.eyebrow` do título.
+**Nota do topo**: o `data-section` é só metadado e NÃO renderiza nada. O `.eyebrow` é opcional em slides de conteúdo; capas não o utilizam.
 
-Regras herdadas da lib: canvas fixo 1600×900 com `fit()`, `data-section` como kicker automático, dourado com parcimônia (1 protagonista por slide), sem emoji, placeholder de foto documentado em comentário no arquivo.
+Regras herdadas da lib: canvas fixo 1600×900 com `fit()`, dourado com parcimônia (1 protagonista por slide), pills só quando a função semântica justificar, sem emoji e placeholder de foto documentado em comentário no arquivo.
 
 ## Próximo passo
 

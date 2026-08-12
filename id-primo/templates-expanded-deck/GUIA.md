@@ -3,7 +3,7 @@
 > Referência para copiar, editar e criar slides na identidade Lucro 2X · G4 + Grupo Primo. O `expanded-deck` (109 templates) estende o `short-deck` (52), preservando canvas e estrutura.
 > **Copy = Lorem Ipsum por design**: os comprimentos fazem parte do layout. Recalcule gráficos quando alterar números e preserve o orçamento de texto de cada região.
 >
-> **Override obrigatório `id-primo`**: `.h-serif` usa Montserrat ExtraBold/Italic; corpo/números usam Manrope; `--quote` e `--serif` usam Libre Baskerville; labels usam IBM Plex Mono. Topografia é azul por padrão. Somente `01-capa`, `02-divisor` e `03-mentor` podem usar foco dourado de background, sempre no mesmo campo full-canvas com máscara orgânica, sem PNG parcial ou costura. Gold continua permitido em texto, dados e componentes. Os slides 18, 36, 37, 43, 48 e 62 são referências de densidade já recalibradas.
+> **Override obrigatório `id-primo`**: `.h-serif` usa Montserrat ExtraBold/Italic nos displays; corpo, números e labels usam Manrope; Libre Baskerville fica em quotes e microcopy editorial; IBM Plex Mono aparece somente em eixos, códigos, IDs e períodos. Topografia é azul por padrão. Somente `01-capa`, `02-divisor` e `03-mentor` podem usar foco dourado de background, sempre no mesmo campo full-canvas com máscara orgânica, sem PNG parcial ou costura. Gold continua permitido em texto, dados e componentes. Os slides 18, 36, 37, 43, 48 e 62 são referências de densidade já recalibradas.
 
 ---
 
@@ -18,7 +18,7 @@
 <head>
 <meta charset="utf-8">
 <title>NN · Nome</title>
-<link rel="stylesheet" href="style.css?v=5.2" />   <!-- manter o ?v= (cache-buster) -->
+<link rel="stylesheet" href="style.css?v=20260811-fonts-labels" />   <!-- manter o ?v= (cache-buster) -->
 <style>/* CSS local do slide — sempre consumindo var(--…) */</style>
 </head>
 <body>
@@ -39,7 +39,7 @@
 </html>
 ```
 
-- `data-section` é **só metadado** (busca/organização). NÃO renderiza nada. O único kicker visível é o `.eyebrow`.
+- `data-section` é **só metadado** (busca/organização) e NÃO renderiza nada. Em slides de conteúdo, use `.eyebrow` apenas quando ele orientar a leitura; **capas não levam eyebrow nem bloco de metadados visível**.
 - Padding externo: `var(--pad)` = 96px. Conteúdo vive entre x 96–1504 e y ~96–804 (sangrias decorativas são exceção intencional).
 - **Valide somas de px antes de salvar**: larguras de colunas + gaps devem fechar em 1408 (=1600−192); nada de conteúdo além de y=804.
 - Ao criar slide novo: registre no array `slides` do `index.html` (`{file, name}`).
@@ -53,32 +53,35 @@ Modo light é o default; `class="slide mode-dark"` re-escopa tudo. **Nunca** use
 |---|---|---|---|
 | `--bg` | paper #F5F4F3 | navy #001525 | fundo do slide |
 | `--surface` | #FFF | rgba(255,255,255,.045) | cards |
-| `--surface-2` | #EFEDE9 | rgba(255,255,255,.08) | chips, tracks |
+| `--surface-2` | #EFEDE9 | rgba(255,255,255,.08) | tracks, estados selecionados |
 | `--text-1/2/3` | navy escuro → slate | ice → slate claro | título / corpo / muted |
 | `--text-ghost` | rgba .13 | rgba .10 | linha-eco fantasma |
 | `--border`, `--border-2` | rgba navy .09/.16 | rgba branco .09/.16 | bordas, baselines |
 | `--gold` | #B9915B | #C9A05C | acento único |
-| `--gold-dim/-border` | rgba gold | rgba gold | chips/fundos dourados |
+| `--gold-dim/-border` | rgba gold | rgba gold | estados/fundos dourados |
 | `--green/--red` (+`-dim`) | escuros | claros | deltas positivos/negativos |
 | `--on-gold` | #FFF | #1A1300 | texto sobre gold |
 
 ### Tipografia (4 papéis — nunca misturar)
-- `--serif` **Playfair Display** → títulos (`.h-serif`), quotes, ghost. Itálico gold no `<em>` = palavra-chave.
-- `--num` **Space Grotesk** → TODO número (`.num`), nomes de card, labels fortes. Número NUNCA em serif.
-- `--sans` **IBM Plex Sans** → corpo (`.lede` 21px, `.body` 17px, `.small` 14px).
-- `--mono` **IBM Plex Mono** → `.eyebrow`, `.mono-label`, dados de eixo, kickers.
+- **Montserrat ExtraBold/Italic** → displays (`.h-serif`) e palavra-chave em `<em>`.
+- **Libre Baskerville** → quotes e microcopy editorial; não substitui Montserrat nos displays Primo.
+- `--sans`, `--label` e `--num` **Manrope** → corpo, números e labels de linguagem natural. Escala efetiva: `.lede` 21px, `.body` 18px, `.small` 14px, `.eyebrow` 13px e labels 12–13px.
+- `--tech` / `--mono` **IBM Plex Mono** → somente conteúdo técnico real: eixos, códigos, IDs e períodos. Não use mono para categoria, fonte, credencial, delta ou kicker editorial.
+- O display Primo pode passar de 92px quando a geometria pedir, mas o tamanho precisa ser documentado e validado sem overflow; divisor e mentor devem preservar a mesma disciplina de encaixe.
 
 ### Componentes prontos
 - `.surface` (radius 22 + borda + sombra) · `.surface--flat` (sombra leve) · `.surface--gold` (destaque; use em **1** card por slide).
-- `.chip` pill mono · `.chip--gold` · `.chip--green` · `.chip--red` · `.chip .dot` (bolinha).
+- `.label` é o padrão para metadado, categoria, fonte, credencial e delta; use `.label--gold`, `.label--green` ou `.label--red` sem cápsula quando precisar de cor semântica.
+- `.chip` é uma pill Manrope de 13px reservada a **estado, seleção, duração ou nó estrutural**; variantes `.chip--gold`, `.chip--green` e `.chip--red` não transformam informação comum em pill.
+- `.technical-label` usa IBM Plex Mono para eixo, código, ID ou período.
 - `.cta` — botão pill gold. Secundário: pill outline manual (`border:1px solid var(--border-2); border-radius:999px`).
-- `.eyebrow` — kicker mono com traço gold. Um por slide, acima do título.
-- `.ghost` — texto serif gigante quase invisível (números de capítulo, eco de título).
+- `.eyebrow` — kicker editorial Manrope de 13px com traço gold; é opcional e nunca aparece na capa.
+- `.ghost` — texto display gigante quase invisível (números de capítulo, eco de título).
 - `.grain` — ruído de filme (só em slides dark de respiro).
 - `.armilar--engraving` — gravura da esfera armilar (ver §3.1).
 
 ### Regras invioláveis
-1. **Ouro com parcimônia**: 1 protagonista gold por slide (em do título OU número-hero OU card gold). Chips de apoio ok.
+1. **Ouro com parcimônia**: 1 protagonista gold por slide (em do título OU número-hero OU card gold). Labels de apoio ficam simples; pill só quando a função semântica justificar.
 2. **PROIBIDO** `.glow`/halos radiais difusos, emoji, ícone de biblioteca externa, hover nos slides.
 3. Ícones: inline SVG stroke 1.8px 24×24 dentro de disco 48px (ver 43-cards-icones.html).
 4. Título nunca centralizado, exceto divisores/encerramento. Assimetria sempre.
@@ -202,19 +205,19 @@ Formato do catálogo abaixo: **quando usar · o que editar · nota técnica**.
 
 | # | Slide | Uso · edição · notas |
 |---|---|---|
-| 01 | Capa | Abertura. Edite: eyebrow, título (em gold na expressão-chave), sub, chips de meta, data. Logo via `assets/g4-logo-branca.svg`. |
+| 01 | Capa | Abertura. Edite: título (em gold na expressão-chave) e sub. Não adicione eyebrow, chips de meta, data ou bloco editorial; logo via `assets/g4-logo-branca.svg`. |
 | 02 | Divisor dark | Troca de capítulo. Edite: chip "Parte N", título, ghost `02` (número do capítulo, 330px, sangra à direita de propósito). |
-| 03 | Mentor | Quem conduz. Edite: nome (sobrenome em `<em>` gold), cargo mono, bio 2 frases, 3 chips, iniciais do retrato. |
-| 04 | Quote editorial | Fala + dado que a valida. Edite: quote serif, avatar-iniciais, card lateral (número `.num` + caption + chip). |
-| 05 | Agenda | Roteiro da aula. Edite: 4 itens (nome, sub, chip duração); o item atual leva `.surface--gold` + chip--gold "agora". |
+| 03 | Mentor | Quem conduz. Edite: nome (sobrenome em `<em>` gold), cargo e credenciais em labels simples, bio 2 frases e iniciais do retrato. |
+| 04 | Quote editorial | Fala + dado que a valida. Edite: quote em Libre Baskerville, avatar-iniciais e card lateral (número `.num` + caption); use pill apenas se houver estado mensurado. |
+| 05 | Agenda | Roteiro da aula. Edite: 4 itens (nome, sub e duração em label simples); o item atual leva `.surface--gold` + chip--gold "agora". |
 | 06 | Gráfico de barras | 1 série, 2–5 categorias. Edite valores/alturas seguindo o comentário de escala (§3.2). Recalcule sempre. |
 | 07 | Gráfico de linha | Tendência 1 série. Edite pontos do path pela fórmula comentada (§3.3). |
 | 08 | Donut | Composição (3–5 fatias). Edite conic-gradient (% comentados) + legenda em mini-cards. |
-| 09 | Stats | 4 métricas. Edite números/labels/chips de tendência; a protagonista fica no `.surface--gold`. Título com linha-eco `.ghost`. |
+| 09 | Stats | 4 métricas. Edite números, labels e deltas simples; a protagonista fica no `.surface--gold`. Título com linha-eco `.ghost`. |
 | 10 | Antes × depois | Contraste 2 cards. Edite número apagado (antes) vs gold (depois) + 3 bullets "+". |
-| 11 | Bento | Mosaico hero + 3 células. Edite bignum gold, claim serif e células de apoio. |
-| 12 | Método em passos | 4 passos com output. Edite numerais serif, nomes, descrições e chips "→ entrega". Passo atual = gold. |
-| 13 | Imagem hero | Foto de caso. Edite título/lede/chips; troque placeholder por foto (§3.6). Rotação -1.2deg é intencional. |
+| 11 | Bento | Mosaico hero + 3 células. Edite bignum gold, claim editorial e células de apoio. |
+| 12 | Método em passos | 4 passos com output. Edite numerais em Manrope, nomes, descrições e pills estruturais “→ entrega”. Passo atual = gold. |
+| 13 | Imagem hero | Foto de caso. Edite título, lede e labels; mantenha pill apenas para um estado como “Caso real”. Troque placeholder por foto (§3.6). |
 | 14 | Tabela de decisão | Critérios × opções, uma recomendada (coluna gold-dim + chip). Marcadores ✓/○/—. |
 | 15 | Funil | 4 estágios decrescentes. Larguras px comentadas; último estágio gold; card lateral com taxa total. |
 | 16 | Encerramento | Fechamento com CTA. Edite quote, atribuição, texto do `.cta` e contatos do rodapé. |
@@ -230,7 +233,7 @@ Formato do catálogo abaixo: **quando usar · o que editar · nota técnica**.
 | 26 | Bento claro | Mosaico light com célula hero + 3 apoios. |
 | 27 | Split | Antes/depois literal: metade navy (div interno com `mode-dark`) + metade paper + pill "→" na divisa. |
 | 28 | Venn | 3 condições que se cruzam. Círculos com fills translúcidos; interseção = dot gold + label. |
-| 29 | Quote com foto | Depoimento forte. Retrato placeholder + quote serif 54px + chip de resultado. |
+| 29 | Quote com foto | Depoimento forte. Retrato placeholder + quote Libre Baskerville 54px + resultado em label simples. |
 | 30 | Quote mínima | Frase de efeito só. O slide mais vazio do deck — não adicione nada. |
 | 31 | Divisor claro | Espelho light do 02. Ghost do capítulo + gravura no canto. |
 | 32 | Checklist | Fazer × evitar (dots verdes "+" vs vermelhos "—"). |
@@ -239,36 +242,36 @@ Formato do catálogo abaixo: **quando usar · o que editar · nota técnica**.
 | 35 | Círculos concêntricos | TAM/SAM/SOM ou qualquer aninhamento. 3 círculos tangentes na base; alvo interno = gold. |
 | 36 | Árvore | Hierarquia/BSC: raiz pill + trave + 5 filhos (glyphs tipográficos, NUNCA emoji); filho-chave = gold. |
 | 37 | Cronograma | Agenda multi-dia (colunas + faixas horárias). Blocos gold-dim = momentos especiais. |
-| 38 | Triângulo | Trade-off de 3 forças. Vértices dot gold + callouts; labels de aresta rotacionados; centro serif itálico. |
-| 39 | Manifesto | Texto puro serif 46px com 2 `<em>` gold + 3 notas numeradas. Sem cards. |
+| 38 | Triângulo | Trade-off de 3 forças. Vértices dot gold + callouts; labels de aresta rotacionados; centro editorial itálico. |
+| 39 | Manifesto | Texto editorial 46px com 2 `<em>` gold + 3 notas numeradas. Sem cards. |
 | 40 | Tabela de dados | Números por área com TOTAL. §3.7. |
 | 41 | Barras comparativas | 2 séries × 4 categorias (antes neutro / depois gold). Escala comentada. |
 | 42 | Linhas competindo | 2 trajetórias divergindo; chave vertical marca o gap ("+46 pts"). |
 | 43 | Cards com ícones | 3 alavancas com texto denso + ícones SVG stroke; card central gold. |
 | 44 | Empilhadas 100% | Mix mudando por período; segmento gold cresce. Larguras somam 1000px/linha (comentado). |
-| 45 | Grid de KPIs | Painel 2×2 dark; KPI protagonista gold; chips de delta. |
+| 45 | Grid de KPIs | Painel 2×2 dark; KPI protagonista gold; deltas em labels simples. |
 | 46 | Roadmap | 3 fases com marcos; fase atual gold + chip "agora"; setas → entre colunas. |
-| 47 | Perguntas | Q1–Q4 serif itálico + resposta-síntese; a pergunta em foco tem bloco gold-dim. |
+| 47 | Perguntas | Q1–Q4 em Libre Baskerville itálica + resposta-síntese; a pergunta em foco tem bloco gold-dim. |
 | 48 | Planos | Pricing 3 tiers; o do meio gold, elevado, com `.cta` cheio; laterais com pill outline. |
-| 49 | Equipe | 4 mentores (avatar iniciais; fundador com avatar gold) + chip de credencial. |
-| 50 | Prova social | 3 depoimentos com resultado medido em chip--green; central gold. |
-| 51 | Conceito + imagem | Ensinar um conceito em camadas: 3 blocos (kicker mono + body), o último em painel gold-dim de borda uniforme, e ilustração vertical 3:4 à direita (placeholder → troque por imagem real, ver comentário no arquivo). |
+| 49 | Equipe | 4 mentores (avatar iniciais; fundador com avatar gold) + credencial em label simples. |
+| 50 | Prova social | 3 depoimentos com resultado medido em label sem cápsula; central gold. |
+| 51 | Conceito + imagem | Ensinar um conceito em camadas: 3 blocos (kicker Manrope + body), o último em painel gold-dim de borda uniforme, e ilustração vertical 3:4 à direita (placeholder → troque por imagem real, ver comentário no arquivo). |
 | 52 | Exercício prático | Atividade em passos: grade 3×2 de cards (Passo NN gold + tempo mono + título + descrição) e painel-resumo no topo direito (tempo total `.num` + entregável). Melhor que lista vertical: preenche o canvas e o tempo fica colado no passo. |
 
 ### Expansão — Referências G4 (53–62)
 
 | # | Slide | Uso · edição · notas |
 |---|---|---|
-| 53 | Programa dois dias | Encontro/imersão de 2 dias. Edite: chips de pilares (1º ativo gold), círculos Dia 1/Dia 2 (Dia 1 = gradiente gold), labels-satélite dos spokes, mini-cards de agenda nas laterais. Spokes com trig comentada (§3.5). |
+| 53 | Programa dois dias | Encontro/imersão de 2 dias. Edite: pilares em labels simples (só o 1º ativo vira pill gold), círculos Dia 1/Dia 2, labels-satélite dos spokes e mini-cards de agenda. Spokes com trig comentada (§3.5). |
 | 54 | Hub de entregas | Tudo que o programa/produto entrega ao redor de um hub. Edite: nome/sub do disco central, as 8 pills + descrições (a âncora do programa = pill--gold), abraçando o anel com spokes CURTOS — as posições seguem a curvatura (trig comentada); se mover um item, recalcule pill + dot + âncora juntos. |
 | 55 | Vozes de usuários | Como o público descreve o produto. Edite: título, retrato placeholder (§3.6), 4 claims entre aspas + explicações itálicas, ícones SVG dos discos (1º disco = gold). |
 | 56 | Grid de casos de uso | Vitrine de casos por aplicação/área. Edite: rótulos rotacionados das bandas, 8 pares card-ícone + resultado concreto. UM card gold no slide inteiro. |
-| 57 | Módulo de aula | Abertura de módulo de curso. Edite: chips de módulos (ativo = navy invertido), chip--gold "Módulo N", título itálico, 4 aprendizados, painel dark com 4 mentores (avatar iniciais). Split misto §3.8. |
-| 58 | Custo da inação | Custo de não agir (pitch). Edite: pergunta serif da faixa navy, os 3 painéis (paper/gold/navy) com ícone + custo em `<b>`. O painel gold é o protagonista. |
-| 59 | Convergência A×B | Dois mundos convergindo (founder × mentor, problema × solução). Edite: bloco-lede, 4 pills neutras (esq.), 4 pills gold-dim (dir.), rótulos das travas da moldura, palavra serif abaixo. Cotovelos SVG com dots comentados. |
-| 60 | Perfil + quote | Por que X + autoridade que valida. Edite: título, 3 argumentos (2º com barra gold), retrato central (§3.6), quote serif + atribuição no painel navy. |
-| 61 | Galeria de retratos | Time/mentores com categorias. Edite: título (em gold), 3 chips de categoria, nomes/cargos, placeholders de retrato (§3.6). |
-| 62 | Plano anual | Programa/contrato ao longo de 12 meses. Edite: células M01–M12, as DUAS pistas (dots mensais + losangos trimestrais — as coordenadas dos centros estão comentadas), o retângulo gold do período especial + chip-callout, e os 3 cards-pilares da faixa paper. Split misto §3.8. |
+| 57 | Módulo de aula | Abertura de módulo de curso. Edite: tabs de módulos em pills (ativo = navy invertido), label gold “Módulo N”, título itálico, 4 aprendizados e painel dark com 4 mentores. Split misto §3.8. |
+| 58 | Custo da inação | Custo de não agir (pitch). Edite: pergunta display Montserrat da faixa navy, os 3 painéis (paper/gold/navy) com ícone + custo em `<b>`. O painel gold é o protagonista. |
+| 59 | Convergência A×B | Dois mundos convergindo (founder × mentor, problema × solução). Edite: bloco-lede, 4 pills neutras (esq.), 4 pills gold-dim (dir.), rótulos das travas da moldura, palavra display abaixo. Cotovelos SVG com dots comentados. |
+| 60 | Perfil + quote | Por que X + autoridade que valida. Edite: título, 3 argumentos (2º com barra gold), retrato central (§3.6), quote Libre Baskerville + atribuição no painel navy. |
+| 61 | Galeria de retratos | Time/mentores com categorias. Edite: título (em gold), 3 categorias em labels simples, nomes/cargos e retratos (§3.6). |
+| 62 | Plano anual | Programa/contrato ao longo de 12 meses. Edite: células M01–M12, as DUAS pistas (dots mensais + losangos trimestrais — coordenadas comentadas), o período especial e seu callout em label simples, e os 3 cards-pilares da faixa paper. Split misto §3.8. |
 
 ### Expansão — Aulas & Educação (63–71)
 
@@ -279,7 +282,7 @@ Formato do catálogo abaixo: **quando usar · o que editar · nota técnica**.
 | 65 | Canvas de exercício | Worksheet projetável. Edite: 6 campos (kicker numerado + pergunta + dica), campo 01 = borda gold tracejada "comece aqui", chip de tempo. Bordas DASHED = affordance de preenchimento. |
 | 66 | Debate · dois lados | Debate estruturado: a turma se divide em dois lados. Edite: pergunta (sem em gold — o VS gold é o protagonista), os 2 cards de argumentos (kicker + 3 itens '+'), a linha "ganha quando" ancorada na base de cada card, e os chips de mecânica. Não confundir com 47 (lista de perguntas) nem 30 (frase de efeito). |
 | 67 | Recap · síntese | Fechamento de aula. Edite: 5 frases-síntese + porquês; linha 3 = gold-dim "a mais importante". |
-| 68 | Biblioteca · leituras | Aprofundamento pós-aula: ESTANTE com 4 capas de livro sobre a prateleira. Edite: título/autor/meta de cada capa, as cores das capas (a recomendada = gradiente gold, texto `--on-gold`), chips de tipo sob a prateleira e os 3 passos de "como usar". A lombada é o `::before` — não remova. |
+| 68 | Biblioteca · leituras | Aprofundamento pós-aula: ESTANTE com 4 capas de livro sobre a prateleira. Edite: título/autor/meta de cada capa, as cores das capas (a recomendada = gradiente gold, texto `--on-gold`), labels de tipo sob a prateleira e os 3 passos de “como usar”. A lombada é o `::before` — não remova. |
 | 69 | Dinâmica de turma | Logística de dinâmica. Edite: painel-resumo (tempo total + entrega), 3 colunas de fase com tempos por item; "execução" = gold. |
 | 70 | Escada de maturidade | Diagnóstico por níveis. Edite: 5 níveis (nome + descritor), qual leva o chip "você está aqui" (= gold). Alturas escalonadas comentadas; baseline contínua. |
 | 71 | Quiz · checagem | Pergunta com resposta revelada. Edite: pergunta, 4 alternativas, qual é a correta (= gold + chip "resposta"), fonte no rodapé. |
@@ -288,24 +291,24 @@ Formato do catálogo abaixo: **quando usar · o que editar · nota técnica**.
 
 | # | Slide | Uso · edição · notas |
 |---|---|---|
-| 72 | Abertura de case | Capa do caso. Edite: eyebrow do setor, nome da empresa (em gold), lede-resumo, 4 chips de contexto e a FAIXA DE STATS da base (hairline + 3 números espalhados na largura). Armilar + grain ficam. |
-| 73 | Contexto do case | Situação → complicação → pergunta. Edite: os 3 blocos (numeral ghost + régua + kicker + texto); o 3º (a pergunta, serif itálico) leva a régua gold. Slide de conteúdo — sem armilar. |
+| 72 | Abertura de case | Capa do caso. Edite apenas nome da empresa (em gold) e lede-resumo; não adicione eyebrow, chips de contexto ou faixa de stats. Armilar + grain ficam. |
+| 73 | Contexto do case | Situação → complicação → pergunta. Edite: os 3 blocos (numeral ghost + régua + kicker + texto); o 3º (a pergunta editorial itálica) leva a régua gold. Slide de conteúdo — sem armilar. |
 | 74 | Desafio → intervenção | O nó × 3 frentes. Edite: card do nó (chip--red + sintomas), 3 frentes (kicker + ação + ferramenta); frente decisiva = gold. |
-| 75 | Resultados do case | Grid 3×2 antes→depois. Edite: 6 métricas coerentes entre si (antes small + depois num + delta chip--green); a principal = gold. |
+| 75 | Resultados do case | Grid 3×2 antes→depois. Edite: 6 métricas coerentes entre si (antes small + depois num + delta em label simples); a principal = gold. |
 | 76 | Linha do case | Como aconteceu no tempo. Edite: posições/meses dos dots, cards alternados das fases, resultado no último dot (gold + halo). |
-| 77 | Aprendizados do case | 3 lições editoriais. Edite: as 3 frases serif itálicas + "na prática"; só a 2ª leva `<em>` gold. |
+| 77 | Aprendizados do case | 3 lições editoriais. Edite: as 3 frases em Libre Baskerville itálica + “na prática”; só a 2ª leva `<em>` gold. |
 | 78 | Evidência · documento | Prova documental. Edite: nome do arquivo, a linha destacada gold-dim (o dado), 3 callouts; troque o corpo fake por screenshot real (comentário no arquivo). |
 
 ### Expansão — Financeiro (79–86)
 
 | # | Slide | Uso · edição · notas |
 |---|---|---|
-| 79 | Resumo executivo | Fechamento do mês em 1 página. Edite: 4 KPIs + chips de tendência (margem = gold), colunas "sustentou"/"atenção" (dots green/red). |
-| 80 | DRE resumida | Tabela real vs plano. Edite: valores (a ARITMÉTICA precisa fechar — receita→EBITDA), chips de Δ; linha EBITDA = gold-dim. |
+| 79 | Resumo executivo | Fechamento do mês em 1 página. Edite: 4 KPIs + labels de tendência (só um status textual pode virar pill), colunas “sustentou”/“atenção” (dots green/red). |
+| 80 | DRE resumida | Tabela real vs plano. Edite: valores (a ARITMÉTICA precisa fechar — receita→EBITDA) e deltas em labels simples; linha EBITDA = gold-dim. |
 | 81 | Ponte · waterfall | De onde veio o crescimento. Edite: colunas (abertura navy, efeitos green/red, fechamento gold) — recalcule alturas/bottoms pela escala comentada; a soma precisa fechar. |
 | 82 | Metas × realizado | Bullet bars YTD. Edite: 5 métricas (fill px na régua /* 100% = 700px */), marcador da meta fixo; a que mais superou = fill gold. Métrica invertida anotada. |
 | 83 | Curva de caixa | Burn → breakeven → geração. Edite: path pela conversão comentada, posição do breakeven (dot gold), 3 números da direita. Área red-dim antes / gold depois. |
-| 84 | Orçamento por área | Alocação anual. Edite: 5 segmentos da barra 100% (px somando 1408), valores por coluna (somam o total), chips vs ano anterior; área-destaque = segmento gold. |
+| 84 | Orçamento por área | Alocação anual. Edite: 5 segmentos da barra 100% (px somando 1408), valores por coluna (somam o total) e deltas vs ano anterior em labels simples; área-destaque = segmento gold. |
 | 85 | Cenários | 3 futuros. Edite: receita/margem/premissas/probabilidade por cenário; o BASE (meio, elevado) = gold "cenário-guia". |
 | 86 | Mapa de riscos | Probabilidade × impacto. Edite: posições dos 6 discos (coordenadas comentadas), lista com mitigação; o risco na zona crítica = disco gold + item gold-dim. |
 
@@ -315,9 +318,9 @@ Formato do catálogo abaixo: **quando usar · o que editar · nota técnica**.
 |---|---|---|
 | 87 | O problema · dores | 3 dores com custo. Edite: claims + sintomas + custo em `--red`; síntese na base com único `<em>` gold. SEM gold nos cards. |
 | 88 | A solução | O que é → o que faz → o que muda. Edite: os 3 cards conectados; o 3º (resultado com número) = gold. |
-| 89 | Mercado · TAM SAM SOM | Tamanho de mercado em barras aninhadas. Edite: valores e larguras (proporção ilustrativa comentada), definições mono; SOM = gold. |
+| 89 | Mercado · TAM SAM SOM | Tamanho de mercado em barras aninhadas. Edite: valores e larguras (proporção ilustrativa comentada), definições em Manrope; SOM = gold. |
 | 90 | Modelo de receita | Motores de receita + unit economics. Edite: pills de oferta (a principal = gold-dim), % de mix e tickets, 4 mini-cards (CAC/LTV/payback coerentes). |
-| 91 | Tração | Curva de crescimento com milestones. Edite: path pela conversão comentada, 3 milestones, número hero gold + chips NRR/churn. |
+| 91 | Tração | Curva de crescimento com milestones. Edite: path pela conversão comentada, 3 milestones, número hero gold + NRR/churn em labels simples. |
 | 92 | Posicionamento | Scatter competitivo. Edite: eixos, 6 concorrentes (monogramas + labels), posição do disco G4 (gold, quadrante superior-direito). |
 | 93 | A oferta | Âncora de valor × investimento. Edite: 6 itens com valores de referência (somam a âncora), preço no card gold + CTA + chip de escassez. |
 | 94 | Próximos passos | Fechamento comercial com datas. Edite: 3 passos (nomes + datas concretas), contato no rodapé; passo 1 = gold "agora". |
@@ -339,7 +342,7 @@ Formato do catálogo abaixo: **quando usar · o que editar · nota técnica**.
 |---|---|---|
 | 101 | Fases do programa | Agenda de programa/consultoria em 3 fases. Edite: barra de cada fase, subtítulo e os DOIS sub-cards (compromisso + lista de informações/atividades); a fase-núcleo (meio) = `.surface--gold`. |
 | 102 | Público-alvo | "Para quem é" (ICP) no pitch. Edite: título-pergunta, 2 parágrafos, os 4 tiles dark (ícone + label; tile 1 = faixa gold cheia) e a nota de alerta do rodapé. |
-| 103 | Dois mentores | Dupla de mentores/palestrantes em metades espelhadas (dark/light). Edite: retratos (§3.6), nomes (só o sobrenome do mentor 1 em gold), chips de especialidade, linha de "logos" mono e as bios. Split misto §3.8. |
+| 103 | Dois mentores | Dupla de mentores/palestrantes em metades espelhadas (dark/light). Edite: retratos (§3.6), nomes (só o sobrenome do mentor 1 em gold), especialidades e “logos” em labels simples, e as bios. Split misto §3.8. |
 | 104 | Processo em seta | Ciclo/processo linear com movimento. Edite: os 6 labels sob os discos e qual disco é o atual (= gold). A seta é UM path SVG (corpo+cabeça) em gold-dim — não é o protagonista. |
 | 105 | Pentágono de pilares | 5 pilares + 1 transversal (centro). Edite: pills + parágrafos dos 6 callouts; o dot central gold é o pilar que permeia os demais. Vértices por trig comentada; conectores com dots exatos (§3.5). |
 | 106 | Jornada × programas | Portfólio mapeado por maturidade. Edite: bullets por estágio, pills do eixo, e as 4 barras de programa (ranges de coluna px comentados; a âncora = gold). Curva de fundo é decorativa. |
@@ -351,13 +354,13 @@ Formato do catálogo abaixo: **quando usar · o que editar · nota técnica**.
 
 1. Somas de px fecham (colunas+gaps=1408; nada abaixo de y=804, salvo sangria intencional).
 2. Um único protagonista gold. Nenhum `.glow`. Nenhum emoji.
-3. Números em Space Grotesk; corpo em Plex Sans; labels em mono; serif só em título/quote/ghost.
+3. Displays em Montserrat ExtraBold/Italic; quotes em Libre Baskerville; corpo, números e labels em Manrope; IBM Plex Mono só em eixos, códigos, IDs e períodos.
 4. Gráfico: barras coladas na baseline; labels abaixo dela; escala comentada bate com os valores.
 5. Conectores com dot nas duas pontas, ancorados em coordenadas exatas.
 6. Gravura armilar: só nos slides de respiro, canto inferior direito, bordas do PNG fora do canvas.
 7. Dark: nenhum texto com hex escuro hardcoded (use tokens; sobre gold use `--on-gold`).
-8. `<link ... href="style.css?v=5.2">` presente; slide registrado no `index.html`.
-9. **Valide renderizando**: abra o arquivo no Chrome (ou headless `--screenshot`) e olhe a imagem — não confie só no código.
+8. `<link ... href="style.css?v=20260811-fonts-labels">` presente; slide registrado no `index.html`.
+9. **Valide renderizando**: abra o arquivo em navegador real e olhe o slide — não confie só no código nem em screenshot headless.
 
 ## 7. Assets
 

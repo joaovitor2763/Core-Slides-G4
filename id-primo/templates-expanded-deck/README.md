@@ -8,12 +8,14 @@ Inclui **tudo** o que o [`short-deck`](../templates-short-deck/README.md) (52 sl
 
 ## Identidade `id-primo`
 
-- **Displays**: Montserrat ExtraBold/Italic (`.h-serif`); **corpo e números**: Manrope; **microcopy editorial e itálicos**: Libre Baskerville; labels técnicas: IBM Plex Mono.
+- **Displays**: Montserrat ExtraBold/Italic (`.h-serif`); **quotes e microcopy editorial**: Libre Baskerville; **corpo, números e labels**: Manrope; IBM Plex Mono somente em eixos, códigos, IDs e períodos.
+- **Escala**: `lede` 21px · body 18px · small 14px · eyebrow 13px · label/chip 12–13px. Displays podem passar de 92px quando a geometria Primo pedir, mas precisam ser documentados e validados sem overflow.
 - **Paleta**: near-black `#0A101C`, branco `#FFFFFF`, paper `#F5F4F3`, azul topográfico `#2E71A0`, bronze `#BC9164` e gold G4 `#B9915B`.
 - **Backgrounds/overlays**: topografia azul em todos os slides por padrão. Foco dourado orgânico somente em `01-capa`, `02-divisor` e `03-mentor`.
 - **Regra anti-costura**: nas três exceções, azul e dourado compartilham o mesmo campo topográfico full-canvas com máscara elíptica difusa. Nunca aplique um PNG dourado parcial sobre o fundo.
 - **Gold** fora dessas exceções: apenas em texto, dados, linhas e componentes de destaque.
-- **Densidade**: valide cards, labels mono e stacks absolutos em navegador real; os slides 18, 36, 37, 43, 48 e 62 são referências já recalibradas para as fontes Primo.
+- **Labels e pills**: metadado, categoria, fonte, credencial e delta ficam em labels simples; pills só para estado, seleção, duração ou nó estrutural. Capas não levam eyebrow nem bloco de metadados.
+- **Densidade**: valide cards, labels e stacks absolutos em navegador real; os slides 18, 36, 37, 43, 48 e 62 são referências já recalibradas para as fontes Primo.
 
 **Guia completo de uso/edição (para humanos e IAs): [GUIA.md](GUIA.md)** — tokens, padrões de código, catálogo slide a slide e checklist de QA.
 
@@ -36,19 +38,19 @@ Os 52 templates do [`templates-short-deck/`](../templates-short-deck/README.md) 
 
 | # | Slide | Modo |
 |---|-------|------|
-| 01 | Capa (rings + grain + serif hero) | dark |
+| 01 | Capa (rings + grain + display Montserrat) | dark |
 | 02 | Divisor de capítulo (ghost gigante) | dark |
-| 03 | Mentor (nome serif 110px + retrato) | dark |
+| 03 | Mentor (nome display Montserrat calibrado + retrato) | dark |
 | 04 | Quote editorial + dado que valida | light |
 | 05 | Agenda (item atual em gold) | light |
 | 06 | Gráfico de barras (surface + barra gradient) | light |
 | 07 | Gráfico de linha (SVG curvo + área) | light |
 | 08 | Donut + legenda em mini-cards | light |
-| 09 | Stats 4× com eco ghost e chips de tendência | light |
+| 09 | Stats 4× com eco ghost e labels de tendência | light |
 | 10 | Antes × depois (card gold elevado) | light |
 | 11 | Bento (hero 3,4× + células vidro) | dark |
-| 12 | Método em 4 passos (números serif) | light |
-| 13 | Imagem hero rotacionada com chip flutuante | dark |
+| 12 | Método em 4 passos (números Manrope) | light |
+| 13 | Imagem hero rotacionada com pill de estado | dark |
 | 14 | Tabela de decisão (coluna recomendada) | light |
 | 15 | Funil (pills decrescentes + card taxa) | dark |
 | 16 | Encerramento (quote + CTA pill) | dark |
@@ -105,7 +107,7 @@ Os 57 templates que tornam este o **deck expandido** — 100/101–109 são os l
 | 58 | Custo da inação (pergunta + 3 painéis full-bleed) | misto |
 | 59 | Convergência A×B (2 lados → moldura central) | dark |
 | 60 | Perfil + quote (argumentos + retrato + citação dark) | misto |
-| 61 | Galeria de retratos (3 verticais + chips de categoria) | dark |
+| 61 | Galeria de retratos (3 verticais + labels de categoria) | dark |
 | 62 | Plano anual (12 meses · sessões + boards + reta final gold) | misto |
 
 **Aulas & Educação (63–71):**
@@ -126,7 +128,7 @@ Os 57 templates que tornam este o **deck expandido** — 100/101–109 são os l
 
 | # | Slide | Modo |
 |---|-------|------|
-| 72 | Abertura de case (empresa + chips + faixa de stats) | dark |
+| 72 | Abertura de case limpa (empresa + lede) | dark |
 | 73 | Contexto (situação → complicação → pergunta) | light |
 | 74 | Desafio → intervenção (nó + 3 frentes) | light |
 | 75 | Resultados (grid antes→depois com deltas) | light |
@@ -185,6 +187,6 @@ Os 57 templates que tornam este o **deck expandido** — 100/101–109 são os l
 | 108 | Funil horizontal (3 trapézios + seta de base) | misto |
 | 109 | Gráfico combo (barras + linha de 2ª série + KPIs) | dark |
 
-**Nota do topo**: o `data-section` é só metadado — NÃO renderiza nada. O único kicker visível é o `.eyebrow`.
+**Nota do topo**: o `data-section` é só metadado e NÃO renderiza nada. O `.eyebrow` é opcional em slides de conteúdo; capas não o utilizam.
 
-Regras herdadas da lib: canvas fixo 1600×900 com `fit()`, dourado com parcimônia (1 protagonista por slide), sem emoji, placeholder de foto documentado em comentário no arquivo.
+Regras herdadas da lib: canvas fixo 1600×900 com `fit()`, dourado com parcimônia (1 protagonista por slide), pills só quando a função semântica justificar, sem emoji e placeholder de foto documentado em comentário no arquivo.

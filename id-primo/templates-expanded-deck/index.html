@@ -13,8 +13,11 @@
     --text-1:#FFFFFF; --text-2:#EEEEEE; --text-3:#A9AFB8;
     --border:rgba(255,255,255,.09); --border-2:rgba(255,255,255,.16);
     --serif:'Montserrat','Manrope',system-ui,sans-serif;
+    --quote:'Libre Baskerville',Georgia,serif;
     --sans:'Manrope',system-ui,sans-serif;
-    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --label:'Manrope',system-ui,sans-serif;
+    --tech:'IBM Plex Mono',ui-monospace,monospace;
+    --mono:var(--tech);
     --num:'Manrope',var(--sans);
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -25,16 +28,16 @@
     border-bottom:1px solid var(--border);padding-bottom:30px;margin-bottom:32px}
   .head .brand{display:flex;align-items:center;gap:18px}
   .head .brand img{height:36px}
-  .head h1{font-family:var(--serif);font-weight:500;font-size:44px;letter-spacing:-.02em;line-height:1}
-  .head h1 em{font-style:italic;color:var(--gold);font-weight:400}
-  .head .meta{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3)}
+  .head h1{font-family:var(--serif);font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1}
+  .head h1 em{font-style:italic;color:var(--gold);font-weight:800}
+  .head .meta{font-family:var(--label);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
 
   /* filtro por categoria */
   .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
   .filters button{
     background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text-3);
     padding:9px 18px;border-radius:999px;cursor:pointer;
-    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    font-family:var(--label);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
     transition:border-color .2s,color .2s}
   .filters button:hover{border-color:var(--border-2);color:var(--text-2)}
   .filters button.on{background:var(--gold-dim);border-color:var(--gold-border);color:var(--gold)}
@@ -51,7 +54,7 @@
   .card .frame{width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;background:#0d1116}
   .card .frame iframe{width:1600px;height:900px;border:0;transform-origin:top left;pointer-events:none}
   .card .info{padding:16px 20px;display:flex;align-items:center;gap:14px;
-    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+    font-family:var(--label);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
   .card .num{color:var(--gold)}
   .card .name{color:var(--text-2);flex:1}
   .card .open{color:var(--text-3)}

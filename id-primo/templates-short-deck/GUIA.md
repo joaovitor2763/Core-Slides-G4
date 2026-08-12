@@ -2,7 +2,7 @@
 
 > Referência para copiar, editar e criar slides na identidade Lucro 2X · G4 + Grupo Primo. A geometria continua baseada em Órbita; as regras abaixo prevalecem sobre referências antigas de fonte e decoração presentes no catálogo estrutural.
 >
-> **Override obrigatório `id-primo`**: `.h-serif` usa Montserrat ExtraBold/Italic; corpo/números usam Manrope; `--quote` e `--serif` usam Libre Baskerville; labels usam IBM Plex Mono. Topografia é azul por padrão. Somente `01-capa`, `02-divisor` e `03-mentor` podem usar foco dourado de background, sempre no mesmo campo full-canvas com máscara orgânica, sem PNG parcial ou costura. Gold continua permitido em texto, dados e componentes. Antes de aprovar, valide overflow e posicionamento no navegador real.
+> **Override obrigatório `id-primo`**: `.h-serif` usa Montserrat ExtraBold/Italic nos displays; corpo, números e labels usam Manrope; Libre Baskerville fica em quotes e microcopy editorial; IBM Plex Mono aparece somente em eixos, códigos, IDs e períodos. Topografia é azul por padrão. Somente `01-capa`, `02-divisor` e `03-mentor` podem usar foco dourado de background, sempre no mesmo campo full-canvas com máscara orgânica, sem PNG parcial ou costura. Gold continua permitido em texto, dados e componentes. Antes de aprovar, valide overflow e posicionamento no navegador real.
 
 ---
 
@@ -17,7 +17,7 @@
 <head>
 <meta charset="utf-8">
 <title>NN · Nome</title>
-<link rel="stylesheet" href="style.css?v=5.2" />   <!-- manter o ?v= (cache-buster) -->
+<link rel="stylesheet" href="style.css?v=20260811-fonts-labels" />   <!-- manter o ?v= (cache-buster) -->
 <style>/* CSS local do slide — sempre consumindo var(--…) */</style>
 </head>
 <body>
@@ -38,7 +38,7 @@
 </html>
 ```
 
-- `data-section` é **só metadado** (busca/organização). NÃO renderiza nada. O único kicker visível é o `.eyebrow`.
+- `data-section` é **só metadado** (busca/organização) e NÃO renderiza nada. Em slides de conteúdo, use `.eyebrow` apenas quando ele orientar a leitura; **capas não levam eyebrow nem bloco de metadados visível**.
 - Padding externo: `var(--pad)` = 96px. Conteúdo vive entre x 96–1504 e y ~96–804 (sangrias decorativas são exceção intencional).
 - **Valide somas de px antes de salvar**: larguras de colunas + gaps devem fechar em 1408 (=1600−192); nada de conteúdo além de y=804.
 - Ao criar slide novo: registre no array `slides` do `index.html` (`{file, name}`).
@@ -52,32 +52,35 @@ Modo light é o default; `class="slide mode-dark"` re-escopa tudo. **Nunca** use
 |---|---|---|---|
 | `--bg` | paper #F5F4F3 | navy #001525 | fundo do slide |
 | `--surface` | #FFF | rgba(255,255,255,.045) | cards |
-| `--surface-2` | #EFEDE9 | rgba(255,255,255,.08) | chips, tracks |
+| `--surface-2` | #EFEDE9 | rgba(255,255,255,.08) | tracks, estados selecionados |
 | `--text-1/2/3` | navy escuro → slate | ice → slate claro | título / corpo / muted |
 | `--text-ghost` | rgba .13 | rgba .10 | linha-eco fantasma |
 | `--border`, `--border-2` | rgba navy .09/.16 | rgba branco .09/.16 | bordas, baselines |
 | `--gold` | #B9915B | #C9A05C | acento único |
-| `--gold-dim/-border` | rgba gold | rgba gold | chips/fundos dourados |
+| `--gold-dim/-border` | rgba gold | rgba gold | estados/fundos dourados |
 | `--green/--red` (+`-dim`) | escuros | claros | deltas positivos/negativos |
 | `--on-gold` | #FFF | #1A1300 | texto sobre gold |
 
 ### Tipografia (4 papéis — nunca misturar)
-- `--serif` **Playfair Display** → títulos (`.h-serif`), quotes, ghost. Itálico gold no `<em>` = palavra-chave.
-- `--num` **Space Grotesk** → TODO número (`.num`), nomes de card, labels fortes. Número NUNCA em serif.
-- `--sans` **IBM Plex Sans** → corpo (`.lede` 21px, `.body` 17px, `.small` 14px).
-- `--mono` **IBM Plex Mono** → `.eyebrow`, `.mono-label`, dados de eixo, kickers.
+- **Montserrat ExtraBold/Italic** → displays (`.h-serif`) e palavra-chave em `<em>`.
+- **Libre Baskerville** → quotes e microcopy editorial; não substitui Montserrat nos displays Primo.
+- `--sans`, `--label` e `--num` **Manrope** → corpo, números e labels de linguagem natural. Escala efetiva: `.lede` 21px, `.body` 18px, `.small` 14px, `.eyebrow` 13px e labels 12–13px.
+- `--tech` / `--mono` **IBM Plex Mono** → somente conteúdo técnico real: eixos, códigos, IDs e períodos. Não use mono para categoria, fonte, credencial, delta ou kicker editorial.
+- O display Primo pode passar de 92px quando a geometria pedir, mas o tamanho precisa ser documentado e validado sem overflow; divisor e mentor devem preservar a mesma disciplina de encaixe.
 
 ### Componentes prontos
 - `.surface` (radius 22 + borda + sombra) · `.surface--flat` (sombra leve) · `.surface--gold` (destaque; use em **1** card por slide).
-- `.chip` pill mono · `.chip--gold` · `.chip--green` · `.chip--red` · `.chip .dot` (bolinha).
+- `.label` é o padrão para metadado, categoria, fonte, credencial e delta; use `.label--gold`, `.label--green` ou `.label--red` sem cápsula quando precisar de cor semântica.
+- `.chip` é uma pill Manrope de 13px reservada a **estado, seleção, duração ou nó estrutural**; variantes `.chip--gold`, `.chip--green` e `.chip--red` não transformam informação comum em pill.
+- `.technical-label` usa IBM Plex Mono para eixo, código, ID ou período.
 - `.cta` — botão pill gold. Secundário: pill outline manual (`border:1px solid var(--border-2); border-radius:999px`).
-- `.eyebrow` — kicker mono com traço gold. Um por slide, acima do título.
-- `.ghost` — texto serif gigante quase invisível (números de capítulo, eco de título).
+- `.eyebrow` — kicker editorial Manrope de 13px com traço gold; é opcional e nunca aparece na capa.
+- `.ghost` — texto display gigante quase invisível (números de capítulo, eco de título).
 - `.grain` — ruído de filme (só em slides dark de respiro).
 - `.armilar--engraving` — gravura da esfera armilar (ver §3.1).
 
 ### Regras invioláveis
-1. **Ouro com parcimônia**: 1 protagonista gold por slide (em do título OU número-hero OU card gold). Chips de apoio ok.
+1. **Ouro com parcimônia**: 1 protagonista gold por slide (em do título OU número-hero OU card gold). Labels de apoio ficam simples; pill só quando a função semântica justificar.
 2. **PROIBIDO** `.glow`/halos radiais difusos, emoji, ícone de biblioteca externa, hover nos slides.
 3. Ícones: inline SVG stroke 1.8px 24×24 dentro de disco 48px (ver 43-cards-icones.html).
 4. Título nunca centralizado, exceto divisores/encerramento. Assimetria sempre.
@@ -147,19 +150,19 @@ Formato: **quando usar · o que editar · nota técnica**.
 
 | # | Slide | Uso · edição · notas |
 |---|---|---|
-| 01 | Capa | Abertura. Edite: eyebrow, título (em gold na expressão-chave), sub, chips de meta, data. Logo via `assets/g4-logo-branca.svg`. |
+| 01 | Capa | Abertura. Edite: título (em gold na expressão-chave) e sub. Não adicione eyebrow, chips de meta, data ou bloco editorial; logo via `assets/g4-logo-branca.svg`. |
 | 02 | Divisor dark | Troca de capítulo. Edite: chip "Parte N", título, ghost `02` (número do capítulo, 330px, sangra à direita de propósito). |
-| 03 | Mentor | Quem conduz. Edite: nome (sobrenome em `<em>` gold), cargo mono, bio 2 frases, 3 chips, iniciais do retrato. |
-| 04 | Quote editorial | Fala + dado que a valida. Edite: quote serif, avatar-iniciais, card lateral (número `.num` + caption + chip). |
-| 05 | Agenda | Roteiro da aula. Edite: 4 itens (nome, sub, chip duração); o item atual leva `.surface--gold` + chip--gold "agora". |
+| 03 | Mentor | Quem conduz. Edite: nome (sobrenome em `<em>` gold), cargo e credenciais em labels simples, bio 2 frases e iniciais do retrato. |
+| 04 | Quote editorial | Fala + dado que a valida. Edite: quote em Libre Baskerville, avatar-iniciais e card lateral (número `.num` + caption); use pill apenas se houver estado mensurado. |
+| 05 | Agenda | Roteiro da aula. Edite: 4 itens (nome, sub e duração em label simples); o item atual leva `.surface--gold` + chip--gold "agora". |
 | 06 | Gráfico de barras | 1 série, 2–5 categorias. Edite valores/alturas seguindo o comentário de escala (§3.2). Recalcule sempre. |
 | 07 | Gráfico de linha | Tendência 1 série. Edite pontos do path pela fórmula comentada (§3.3). |
 | 08 | Donut | Composição (3–5 fatias). Edite conic-gradient (% comentados) + legenda em mini-cards. |
-| 09 | Stats | 4 métricas. Edite números/labels/chips de tendência; a protagonista fica no `.surface--gold`. Título com linha-eco `.ghost`. |
+| 09 | Stats | 4 métricas. Edite números, labels e deltas simples; a protagonista fica no `.surface--gold`. Título com linha-eco `.ghost`. |
 | 10 | Antes × depois | Contraste 2 cards. Edite número apagado (antes) vs gold (depois) + 3 bullets "+". |
-| 11 | Bento | Mosaico hero + 3 células. Edite bignum gold, claim serif e células de apoio. |
-| 12 | Método em passos | 4 passos com output. Edite numerais serif, nomes, descrições e chips "→ entrega". Passo atual = gold. |
-| 13 | Imagem hero | Foto de caso. Edite título/lede/chips; troque placeholder por foto (§3.6). Rotação -1.2deg é intencional. |
+| 11 | Bento | Mosaico hero + 3 células. Edite bignum gold, claim editorial e células de apoio. |
+| 12 | Método em passos | 4 passos com output. Edite numerais em Manrope, nomes, descrições e pills estruturais “→ entrega”. Passo atual = gold. |
+| 13 | Imagem hero | Foto de caso. Edite título, lede e labels; mantenha pill apenas para um estado como “Caso real”. Troque placeholder por foto (§3.6). |
 | 14 | Tabela de decisão | Critérios × opções, uma recomendada (coluna gold-dim + chip). Marcadores ✓/○/—. |
 | 15 | Funil | 4 estágios decrescentes. Larguras px comentadas; último estágio gold; card lateral com taxa total. |
 | 16 | Encerramento | Fechamento com CTA. Edite quote, atribuição, texto do `.cta` e contatos do rodapé. |
@@ -175,7 +178,7 @@ Formato: **quando usar · o que editar · nota técnica**.
 | 26 | Bento claro | Mosaico light com célula hero + 3 apoios. |
 | 27 | Split | Antes/depois literal: metade navy (div interno com `mode-dark`) + metade paper + pill "→" na divisa. |
 | 28 | Venn | 3 condições que se cruzam. Círculos com fills translúcidos; interseção = dot gold + label. |
-| 29 | Quote com foto | Depoimento forte. Retrato placeholder + quote serif 54px + chip de resultado. |
+| 29 | Quote com foto | Depoimento forte. Retrato placeholder + quote Libre Baskerville 54px + resultado em label simples. |
 | 30 | Quote mínima | Frase de efeito só. O slide mais vazio do deck — não adicione nada. |
 | 31 | Divisor claro | Espelho light do 02. Ghost do capítulo + gravura no canto. |
 | 32 | Checklist | Fazer × evitar (dots verdes "+" vs vermelhos "—"). |
@@ -184,33 +187,33 @@ Formato: **quando usar · o que editar · nota técnica**.
 | 35 | Círculos concêntricos | TAM/SAM/SOM ou qualquer aninhamento. 3 círculos tangentes na base; alvo interno = gold. |
 | 36 | Árvore | Hierarquia/BSC: raiz pill + trave + 5 filhos (glyphs tipográficos, NUNCA emoji); filho-chave = gold. |
 | 37 | Cronograma | Agenda multi-dia (colunas + faixas horárias). Blocos gold-dim = momentos especiais. |
-| 38 | Triângulo | Trade-off de 3 forças. Vértices dot gold + callouts; labels de aresta rotacionados; centro serif itálico. |
-| 39 | Manifesto | Texto puro serif 46px com 2 `<em>` gold + 3 notas numeradas. Sem cards. |
+| 38 | Triângulo | Trade-off de 3 forças. Vértices dot gold + callouts; labels de aresta rotacionados; centro editorial itálico. |
+| 39 | Manifesto | Texto editorial 46px com 2 `<em>` gold + 3 notas numeradas. Sem cards. |
 | 40 | Tabela de dados | Números por área com TOTAL. §3.7. |
 | 41 | Barras comparativas | 2 séries × 4 categorias (antes neutro / depois gold). Escala comentada. |
 | 42 | Linhas competindo | 2 trajetórias divergindo; chave vertical marca o gap ("+46 pts"). |
 | 43 | Cards com ícones | 3 alavancas com texto denso + ícones SVG stroke; card central gold. |
 | 44 | Empilhadas 100% | Mix mudando por período; segmento gold cresce. Larguras somam 1000px/linha (comentado). |
-| 45 | Grid de KPIs | Painel 2×2 dark; KPI protagonista gold; chips de delta. |
+| 45 | Grid de KPIs | Painel 2×2 dark; KPI protagonista gold; deltas em labels simples. |
 | 46 | Roadmap | 3 fases com marcos; fase atual gold + chip "agora"; setas → entre colunas. |
-| 47 | Perguntas | Q1–Q4 serif itálico + resposta-síntese; a pergunta em foco tem bloco gold-dim. |
+| 47 | Perguntas | Q1–Q4 em Libre Baskerville itálica + resposta-síntese; a pergunta em foco tem bloco gold-dim. |
 | 48 | Planos | Pricing 3 tiers; o do meio gold, elevado, com `.cta` cheio; laterais com pill outline. |
-| 49 | Equipe | 4 mentores (avatar iniciais; fundador com avatar gold) + chip de credencial. |
-| 50 | Prova social | 3 depoimentos com resultado medido em chip--green; central gold. |
-| 51 | Conceito + imagem | Ensinar um conceito em camadas: 3 blocos (kicker mono + body), o último em painel gold-dim de borda uniforme, e ilustração vertical 3:4 à direita (placeholder → troque por imagem real, ver comentário no arquivo). |
+| 49 | Equipe | 4 mentores (avatar iniciais; fundador com avatar gold) + credencial em label simples. |
+| 50 | Prova social | 3 depoimentos com resultado medido em label sem cápsula; central gold. |
+| 51 | Conceito + imagem | Ensinar um conceito em camadas: 3 blocos (kicker Manrope + body), o último em painel gold-dim de borda uniforme, e ilustração vertical 3:4 à direita (placeholder → troque por imagem real, ver comentário no arquivo). |
 | 52 | Exercício prático | Atividade em passos: grade 3×2 de cards (Passo NN gold + tempo mono + título + descrição) e painel-resumo no topo direito (tempo total `.num` + entregável). Melhor que lista vertical: preenche o canvas e o tempo fica colado no passo. |
 
 ## 6. Checklist de QA (rode antes de entregar qualquer slide)
 
 1. Somas de px fecham (colunas+gaps=1408; nada abaixo de y=804, salvo sangria intencional).
 2. Um único protagonista gold. Nenhum `.glow`. Nenhum emoji.
-3. Números em Space Grotesk; corpo em Plex Sans; labels em mono; serif só em título/quote/ghost.
+3. Displays em Montserrat ExtraBold/Italic; quotes em Libre Baskerville; corpo, números e labels em Manrope; IBM Plex Mono só em eixos, códigos, IDs e períodos.
 4. Gráfico: barras coladas na baseline; labels abaixo dela; escala comentada bate com os valores.
 5. Conectores com dot nas duas pontas, ancorados em coordenadas exatas.
 6. Gravura armilar: só nos slides de respiro, canto inferior direito, bordas do PNG fora do canvas.
 7. Dark: nenhum texto com hex escuro hardcoded (use tokens; sobre gold use `--on-gold`).
-8. `<link ... href="style.css?v=5.2">` presente; slide registrado no `index.html`.
-9. **Valide renderizando**: abra o arquivo no Chrome (ou headless `--screenshot`) e olhe a imagem — não confie só no código.
+8. `<link ... href="style.css?v=20260811-fonts-labels">` presente; slide registrado no `index.html`.
+9. **Valide renderizando**: abra o arquivo em navegador real e olhe o slide — não confie só no código nem em screenshot headless.
 
 ## 7. Assets
 

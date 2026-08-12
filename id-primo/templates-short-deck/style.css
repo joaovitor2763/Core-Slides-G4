@@ -2,7 +2,8 @@
    Core Slides G4 · id-primo "Órbita/Next"
    Linguagem editorial-orgânica: serif display com itálico dourado,
    superfícies suaves com radius + sombra em camadas, anéis orbitais,
-   grain, chips/pills. Menos hairline-quadrado, mais landing premium.
+   grain e labels editoriais; pills só quando funcionais. Menos hairline-quadrado,
+   mais landing premium.
    Paleta: paper + navy + gold (mesma da marca).
    ════════════════════════════════════════════════════════════ */
 
@@ -44,11 +45,13 @@
   --on-gold:#FFFFFF;
   --ring:rgba(0,31,53,.10);
 
-  /* tipografia — 4 papéis */
-  --serif:'Libre Baskerville',Georgia,serif;      /* display editorial */
-  --sans:'Manrope',system-ui,sans-serif;   /* corpo */
-  --mono:'IBM Plex Mono',ui-monospace,monospace; /* labels, dados */
-  --num:'Manrope',var(--sans);             /* números hero */
+  /* tipografia — editorial, leitura, UI e técnico */
+  --serif:'Libre Baskerville',Georgia,serif;
+  --sans:'Manrope',system-ui,sans-serif;
+  --label:'Manrope',system-ui,sans-serif;
+  --tech:'IBM Plex Mono',ui-monospace,monospace;
+  --mono:var(--tech);
+  --num:'Manrope',var(--sans);
 
   /* canvas */
   --w:1600px; --h:900px; --pad:96px;
@@ -124,23 +127,24 @@
 
 .eyebrow{
   display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:19px;font-weight:500;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);
+  font-family:var(--label);font-size:13px;font-weight:600;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--text-3);
 }
 .eyebrow::before{content:'';width:24px;height:1px;background:var(--gold);opacity:.85}
 
-.h-serif{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.04;color:var(--text-1)}
+.h-serif{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:1.07;color:var(--text-1)}
 .h-serif em{font-style:italic;font-weight:400;color:var(--gold)}
 .h-serif .dim{color:var(--text-3)}
 
 /* linha-eco fantasma (padrão rox.com: repete/completa o título em ghost) */
-.ghost{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.02;color:var(--text-ghost)}
+.ghost{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:1.02;color:var(--text-ghost)}
 
-.lede{font-size:23.5px;line-height:1.55;color:var(--text-2);font-weight:400}
-.body{font-size:22px;line-height:1.6;color:var(--text-2)}
-.small{font-size:20.5px;line-height:1.5;color:var(--text-3)}
-.mono-label{font-family:var(--mono);font-size:19px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
-.num{font-family:var(--num);font-weight:600;letter-spacing:-.03em;color:var(--text-1)}
+.lede{font-size:21px;line-height:1.5;color:var(--text-2);font-weight:400}
+.body{font-size:18px;line-height:1.55;color:var(--text-2)}
+.small{font-size:14px;line-height:1.5;color:var(--text-3)}
+.mono-label{font-family:var(--label);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.technical-label{font-family:var(--tech);font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--text-3)}
+.num{font-family:var(--num);font-weight:600;letter-spacing:-.03em;color:var(--text-1);font-variant-numeric:tabular-nums}
 
 /* ── COMPONENTES ──────────────────────────────────────────── */
 
@@ -154,12 +158,12 @@
 .surface--flat{box-shadow:var(--shadow-sm)}
 .surface--gold{border-color:var(--gold-border);box-shadow:var(--shadow-lg),0 0 0 4px var(--gold-dim)}
 
-/* chip/pill */
+/* chip/pill — reserve para estado, seleção, duração, decisão ou nó estrutural */
 .chip{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:7px 14px;border-radius:var(--r-pill);
-  font-family:var(--mono);font-size:19px;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 10px;border-radius:var(--r-pill);
+  font-family:var(--label);font-size:13px;font-weight:600;
+  letter-spacing:.035em;
   background:var(--surface-2);color:var(--text-2);border:1px solid var(--border);
 }
 .chip--gold{background:var(--gold-dim);color:var(--gold);border-color:var(--gold-border)}
@@ -167,12 +171,19 @@
 .chip--red{background:var(--red-dim);color:var(--red);border-color:transparent}
 .chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
 
+.label{display:inline-flex;align-items:center;gap:7px;font-family:var(--label);
+  font-size:13px;font-weight:600;line-height:1.25;letter-spacing:.04em;color:var(--text-3)}
+.label--gold{color:var(--gold)}
+.label--green{color:var(--green)}
+.label--red{color:var(--red)}
+.label .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
 /* botão/CTA pill */
 .cta{
   display:inline-flex;align-items:center;gap:10px;
   padding:16px 30px;border-radius:var(--r-pill);
   background:var(--gold);color:var(--on-gold);
-  font-family:var(--num);font-size:21.5px;font-weight:600;letter-spacing:.02em;
+  font-family:var(--num);font-size:17px;font-weight:600;letter-spacing:.02em;
   box-shadow:0 14px 34px -12px var(--gold-border);
 }
 

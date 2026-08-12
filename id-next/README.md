@@ -3,7 +3,8 @@
 Clone das três coleções (`templates-short-deck`, `templates-expanded-deck`, `deck-frameworks`)
 com o esquema visual do **G4 Next** (extraído de `NÃO EDITAR_G4 Next_Template Aulas_2026.pptx`):
 
-- **Fontes**: Libre Baskerville (display serif) + Manrope (corpo e números). IBM Plex Mono segue nos labels.
+- **Fontes**: Libre Baskerville nos títulos editoriais; Manrope no corpo, números e labels; IBM Plex Mono somente em eixos, códigos, IDs e períodos.
+- **Escala e componentes**: capa 88–92px, divisor 72–76px, mentor 80–88px; `lede` 21px, body 18px, small 14px, eyebrow 13px e label/chip 12–13px. Pills só para estado, seleção, duração ou nó estrutural; capas não levam eyebrow nem metadados visíveis.
 - **Paleta**: paper + navy + gold da marca, com a família **vinho** do Next
   (`--wine-300 #8D4949 · --wine-500 #612525 · --wine-700 #3A1616`, gradiente `--wine-grad`).
 - **Dark**: fundo petróleo profundo `#051D2C` (o navy do template Next).

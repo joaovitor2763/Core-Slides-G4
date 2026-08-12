@@ -8,7 +8,7 @@
 
 ## Escolher a identidade antes de customizar
 
-A raiz contém a identidade padrão **Órbita**. Para decks de unidades específicas, use uma das variantes completas:
+A raiz contém a identidade padrão **Órbita**. Para decks de unidades específicas, use uma das variantes:
 
 | Unidade | Pasta | Guia |
 |---|---|---|
@@ -238,7 +238,7 @@ O reconciliador aponta conflitos inline; propriedades vindas de stylesheet exige
 Brief do sub-agente:
 ```python
 mcp__session__subagent_run(
-  prompt="Caminho: /path/do/slide.html. ... Objetivo: ... Restrições: accent max 1x, canvas 1600x900, font-family Space Grotesk. Texto que NÃO pode ser alterado: ...",
+  prompt="Caminho: /path/do/slide.html. ... Objetivo: ... Restrições: accent max 1x, canvas 1600x900, Libre Baskerville nos títulos e Manrope no corpo/labels (Montserrat nos displays Primo). Texto que NÃO pode ser alterado: ...",
   name="Designer slide 15",
   role="Designer de slides bento box",
   connectionSlug="managed-g4-aigateway",

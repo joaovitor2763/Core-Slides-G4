@@ -1,6 +1,6 @@
 # Core Slides G4
 
-> **Three decks, one language.** Build G4 slides by picking the library that matches the job — not by version number. All official templates share the **"Órbita"** visual language (Playfair serif + Space Grotesk display, navy + gold + paper, sphere armilar overlay, surfaces with radius + soft shadow, chips/pills for meta).
+> **Three decks, one language.** Build G4 slides by picking the library that matches the job — not by version number. Órbita, Next, Scale and Club use Libre Baskerville + Manrope; Primo keeps Montserrat displays. All collections share the same selective-pill rule: only state, selection, duration or structural nodes earn a capsule.
 
 ## The three official decks
 
@@ -14,7 +14,7 @@
 
 ## Identity variants
 
-The three official collections also have complete **visual identity variants**. Each `id-*` folder mirrors `templates-short-deck`, `templates-expanded-deck` and `deck-frameworks`: the slide structure and content model remain compatible, while typography, palette, logos, backgrounds and decorative assets follow the selected brand.
+The three official collections also have complete **visual identity variants**. Next, Scale, Club and Primo mirror all three collections: the slide structure and content model remain compatible, while typography, palette, logos, backgrounds and decorative assets follow the selected brand.
 
 | Identity | Folder | Visual direction | Start here |
 |---|---|---|---|
@@ -94,9 +94,10 @@ Cada template é um arquivo `.html` único e auto-contido. A estrutura é sempre
 
 - **Canvas fixo 1600×900** (16:9). Nada de `vw/vh/%` no conteúdo — tudo em `px` absolutos.
 - O `<script>fit()</script>` no fim é **obrigatório** — sem ele o slide não escala.
-- `data-section="..."` é só metadado, **não renderiza nada**. O único kicker visível é o `.eyebrow` do título.
+- `data-section="..."` é só metadado e **não renderiza nada**. O `.eyebrow` é opcional em slides de conteúdo; capas não levam eyebrow nem bloco visível de metadados.
 - **Use tokens do `style.css`** (`var(--bg)`, `var(--gold)`, `var(--text-1)` etc.), nunca hex de texto direto.
 - **1 accent por slide** (gold com parcimônia). Sem emoji. Sem `vw/vh`.
+- **Pills só com função**: estado, seleção, duração ou nó estrutural. Metadado, categoria, fonte, credencial e delta usam label simples.
 - **Animação é declarativa e opcional**: use `data-g4-animation-*`; preserve configurações existentes e nunca sobreponha movimento CSS incompatível no mesmo nó. Veja [`docs/ANIMATIONS.md`](docs/ANIMATIONS.md).
 
 Detalhes completos por template (anatomia, quando NÃO usar, customização): [`templates-short-deck/GUIA.md`](templates-short-deck/GUIA.md), [`templates-expanded-deck/GUIA.md`](templates-expanded-deck/GUIA.md) ou [`deck-frameworks/GUIA.md`](deck-frameworks/GUIA.md).
@@ -111,17 +112,17 @@ Detalhes completos por template (anatomia, quando NÃO usar, customização): [`
 |---|---|---|---|
 | 01 | Capa | dark | Primeira página, abrir seção |
 | 02 | Divisor de capítulo | dark | Separar partes do deck |
-| 03 | Mentor (nome serif + retrato) | dark | Bio do mentor/palestrante |
+| 03 | Mentor (nome editorial + retrato) | dark | Bio do mentor/palestrante |
 | 04 | Quote editorial + dado | light | Citação atribuída com dado que valida |
 | 05 | Agenda (item atual em gold) | light | 3-6 etapas de uma jornada |
 | 06 | Gráfico de barras | light | Bar chart com 2-5 categorias |
 | 07 | Gráfico de linha | light | Tendência/evolução no tempo |
 | 08 | Donut + legenda | light | Composição/share de um todo |
-| 09 | Stats 4× com chips | light | 4 métricas paralelas com delta |
+| 09 | Stats 4× com labels | light | 4 métricas paralelas com delta |
 | 10 | Antes × depois | light | Comparação simples com card gold |
 | 11 | Bento (hero + células) | dark | Mosaico 3,4× com células vidro |
-| 12 | Método em 4 passos | light | Numerados com serif |
-| 13 | Imagem hero rotacionada | dark | Foto + chip flutuante |
+| 12 | Método em 4 passos | light | Numerais Manrope + outputs estruturais |
+| 13 | Imagem hero rotacionada | dark | Foto + pill de estado |
 | 14 | Tabela de decisão | light | Critérios × opções, recomendado em gold |
 | 15 | Funil (pills + taxa) | dark | Conversão decrescente |
 | 16 | Encerramento (quote + CTA) | dark | Última página |
@@ -223,12 +224,14 @@ O catálogo mostra todos os frameworks e oferece **Apresentar** e **Modo apresen
 
 ## "Órbita" visual language
 
-- **Display:** Space Grotesk para h1–h4 + números.
-- **Serif:** Playfair Display em capa, dark dividers e quote-hero — itálico dourado na palavra-chave.
-- **Body:** IBM Plex Sans. Mono (eyebrows, labels, dados): IBM Plex Mono.
+- **Títulos editoriais:** Libre Baskerville, com itálico dourado na palavra-chave. Capa 88–92px, divisor 72–76px e mentor 80–88px; evite >92px sem exceção geométrica documentada.
+- **Corpo, números e labels:** Manrope. Escala efetiva: lede 21px, body 18px, small 14px, eyebrow 13px e label/chip 12–13px.
+- **Conteúdo técnico:** IBM Plex Mono somente em eixos, códigos, IDs e períodos — nunca como família genérica para labels.
+- **Exceção `id-primo`:** Montserrat ExtraBold/Italic permanece nos displays; Libre Baskerville fica em quotes/microcopy editorial; Manrope cobre corpo, números e labels. Displays maiores são permitidos apenas quando a geometria exigir e sem overflow.
+- **Pills:** use apenas para estado, seleção, duração ou nó estrutural. Metadado, categoria, fonte, credencial e delta ficam sem cápsula; capas não levam eyebrow nem bloco de metadados.
 - **Paleta:** paper `#F5F4F3` · navy `#001525` (light e dark) · gold `#B9915B` (light) / `#C9A05C` (dark).
 - **1 accent por slide.** Cards com radius 22 + soft shadow; hairlines para hierarquia em tabelas densas.
-- **Sphere armilar** (`.armilar` / `.armilar--engraving`) como overlay decorativo, com PNGs pré-tingidos por modo em `templates-*/assets/`. Outras decorações: `.grain` (filme), `.ghost` (linha-eco), `.glow` (halo dourado).
+- **Sphere armilar** (`.armilar` / `.armilar--engraving`) como overlay decorativo na base Órbita, com PNGs pré-tingidos por modo em `templates-*/assets/`. Outras decorações: `.grain` (filme) e `.ghost` (linha-eco).
 
 Detalhes completos: [`templates-short-deck/GUIA.md`](templates-short-deck/GUIA.md) e [`templates-expanded-deck/GUIA.md`](templates-expanded-deck/GUIA.md).
 

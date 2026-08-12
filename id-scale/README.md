@@ -3,10 +3,11 @@
 Clone das três coleções (`templates-short-deck`, `templates-expanded-deck`, `deck-frameworks`)
 com o esquema visual do **G4 Scale** (extraído de `NÃOEDITAR_G4_TEMPLATE_G4SCALE.pptx`):
 
-- **Fontes**: Libre Baskerville (display serif) + Manrope (corpo e números). IBM Plex Mono segue nos labels.
+- **Fontes**: Libre Baskerville nos títulos editoriais; Manrope no corpo, números e labels; IBM Plex Mono somente em eixos, códigos, IDs e períodos.
+- **Escala e componentes**: capa 88–92px, divisor 72–76px, mentor 80–88px; `lede` 21px, body 18px, small 14px, eyebrow 13px e label/chip 12–13px. Pills só para estado, seleção, duração ou nó estrutural; capas não levam eyebrow nem metadados visíveis.
 - **Paleta**: paper + navy da base, com **azul petróleo** como accent protagonista
   (`--gold-300 #298CC2 · --gold-500 #1E5C80 · --gold-700 #184560`) — gráficos, barras,
-  nós e chips são azuis, como no template oficial. O **rubi** `#95253B` é toque pontual:
+  nós e estados selecionados são azuis, como no template oficial. O **rubi** `#95253B` é toque pontual:
   só no itálico serif dos títulos em fundo claro (`.h-serif em`). A família decorativa
   `--wine-*` também aponta para petróleo (`#2E86AC · #1E5C80 · #0F3A52` — nomes mantidos
   para compatibilidade com os HTML).
@@ -18,7 +19,7 @@ com o esquema visual do **G4 Scale** (extraído de `NÃOEDITAR_G4_TEMPLATE_G4SCA
   foi recolorido em petróleo e ganhou overlay de frisos verticais.
 - **Logos**: `assets/g4scale-logo.png` (texto navy, fundos claros) e
   `assets/g4scale-logo-light.png` (texto claro + armilar gold, fundos petróleo).
-- **Cache-bust**: todos os HTML usam `style.css?v=scale2`.
+- **Cache-bust**: todos os HTML usam `style.css?v=20260811-fonts-labels`.
 
 Slides-herói (capa, divisor, mentor, encerramento, quote mínima) usam fundo petróleo
 sólido + fringe posicionado via `style` inline no `<article>` (atributo `data-next-bg`

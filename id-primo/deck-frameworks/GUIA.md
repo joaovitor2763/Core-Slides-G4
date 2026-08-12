@@ -2,7 +2,7 @@
 
 Biblioteca especializada em **frameworks visuais**: ciclos, sistemas, camadas, mapas, modelos de decisão e ferramentas estratégicas. Usa o mesmo canvas e a skin Lucro 2X · G4 + Grupo Primo das outras coleções `id-primo`.
 
-> **Override obrigatório `id-primo`**: Montserrat nos displays, Manrope em corpo/números, Libre Baskerville na microcopy editorial e IBM Plex Mono nos labels. Frameworks não são capa, divisor nem mentor: portanto, backgrounds e overlays topográficos ficam sempre azuis. Gold pode marcar um único protagonista de conteúdo, mas nunca o fundo decorativo.
+> **Override obrigatório `id-primo`**: Montserrat ExtraBold/Italic nos displays, Manrope em corpo/números/labels, Libre Baskerville em quotes e microcopy editorial e IBM Plex Mono somente em eixos, códigos, IDs e períodos. Frameworks não são capa, divisor nem mentor: portanto, backgrounds e overlays topográficos ficam sempre azuis. Gold pode marcar um único protagonista de conteúdo, mas nunca o fundo decorativo.
 
 ## Como abrir
 
@@ -68,17 +68,21 @@ O catálogo oferece dois modos:
 1. Canvas fixo **1600×900**.
 2. Use tokens de `style.css`; não crie uma segunda paleta.
 3. Um único protagonista gold por slide.
-4. Diagramas devem ter geometria e coordenadas documentadas no comentário do CSS.
-5. Conectores terminam em elementos reais; não deixe linhas flutuando.
-6. Copy deve caber sem reduzir a escala tipográfica do sistema.
-7. Ao adicionar um template, registre `{ file, name }` no array `slides` do `index.html`.
-8. Valide o arquivo isolado e depois no catálogo.
+4. Montserrat ExtraBold/Italic fica nos displays; Libre Baskerville nas quotes; Manrope cobre corpo, números, eyebrow (13px) e labels (12–13px). IBM Plex Mono é exclusivo de eixos, códigos, IDs e períodos.
+5. `.chip` (13px) só representa estado, seleção, duração ou nó estrutural. Categoria, fonte, delta e descrição são labels simples; não transforme todo rótulo do diagrama em cápsula.
+6. `.lede` usa 21px, `.body` 18px e `.small` 14px. Displays Primo podem passar de 92px quando a geometria pedir, mas a exceção deve estar documentada e validada sem overflow.
+7. Capas não levam eyebrow nem bloco de metadados visível.
+8. Diagramas devem ter geometria e coordenadas documentadas no comentário do CSS.
+9. Conectores terminam em elementos reais; não deixe linhas flutuando.
+10. Copy deve caber sem reduzir a escala tipográfica do sistema.
+11. Ao adicionar um template, registre `{ file, name }` no array `slides` do `index.html`.
+12. Valide o arquivo isolado e depois no catálogo.
 
 ## Estrutura de cada slide
 
 Cada template é um HTML independente com:
 
-- `<link rel="stylesheet" href="style.css?v=5.2">`;
+- `<link rel="stylesheet" href="style.css?v=20260811-fonts-labels">`;
 - `<article class="slide">` de 1600×900;
 - CSS local documentando a geometria;
 - `fit()` ao final para escalar o canvas.

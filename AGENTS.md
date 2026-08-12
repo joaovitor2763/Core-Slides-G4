@@ -2,11 +2,11 @@
 
 > **Três decks, uma linguagem.** Para a geração ATUAL — **`templates-short-deck/` (52)**, **`templates-expanded-deck/` (109)** e **`deck-frameworks/` (biblioteca especializada)**, todos na linguagem visual "Órbita" — a source of truth dos tokens, padrões de código, catálogo e QA é a `GUIA.md` de cada pasta. Este `AGENTS.md` continua sendo a referência firme para regras compartilhadas + acervo legacy.
 >
-> **Variantes de identidade**: `id-next/`, `id-scale/`, `id-club/` e `id-primo/` clonam as três coleções oficiais e aplicam, respectivamente, as identidades G4 Next, G4 Scale, G4 Club e Lucro 2X (G4 + Grupo Primo). A geometria e a finalidade dos templates continuam equivalentes; mudam tokens, tipografia, logos, backgrounds, motivos gráficos e alguns overrides locais. Para editar uma variante, preserve o conjunto da própria pasta (`HTML + style.css + assets`) e leia primeiro o `README.md` daquele `id-*`.
+> **Variantes de identidade**: `id-next/`, `id-scale/`, `id-club/` e `id-primo/` clonam as três coleções oficiais. A geometria e a finalidade dos templates continuam equivalentes; mudam tokens, tipografia, logos, backgrounds, motivos gráficos e alguns overrides locais. Para editar uma variante, preserve o conjunto da própria pasta (`HTML + style.css + assets`) e leia primeiro o `README.md` daquele `id-*`.
 >
 > **Regra específica `id-primo/`**: Montserrat ExtraBold/Italic é exclusiva dos displays (`.h-serif`), Manrope serve corpo/números e Libre Baskerville (`--quote`/`--serif`) serve microcopy editorial e itálicos. Backgrounds e overlays topográficos são azuis por padrão. Somente `01-capa`, `02-divisor` e `03-mentor` podem usar foco dourado no background, sempre sobre o mesmo campo topográfico de tela inteira com máscara orgânica — nunca como PNG parcial ou retângulo com borda visível. Gold continua permitido como accent de texto, dado e componente.
->
-> **Localização dos templates**: `templates-short-deck/`, `templates-expanded-deck/`, `deck-frameworks/` e as três pastas `id-*` vão no `git clone`. `templates-legacy/` e `templates-column/` são gitignored (acervo congelado / skin opcional, local-only). Veja `README.md` → *The three official decks* e *Identity variants*.
+
+> **Localização dos templates**: `templates-short-deck/`, `templates-expanded-deck/`, `deck-frameworks/` e as quatro pastas `id-*` vão no `git clone`. `templates-legacy/` e `templates-column/` são gitignored (acervo congelado / skin opcional, local-only). Veja `README.md` → *The three official decks* e *Identity variants*.
 
 > **Source of truth** para construção e edição de slides HTML G4 — aulas, apresentações, pitches e frameworks.
 > Reúne o que foi aprendido em: `260614-awake-grove` (20 templates), `260615-sunny-dolphin` (29 slides Academia de IA), `260615-awake-creek` (PDF export) e `260623-misty-lake` (29 slides Gestão e Estratégia).
@@ -112,17 +112,19 @@ Nunca editar/criar vários slides em lote. Nunca confiar em screenshot headless 
 
 | Família | Papel | Quando usar | Classes |
 |---|---|---|---|
-| **Space Grotesk** | Display (títulos, números, hero) | h1/h2/h3, `.h-display`, `--fs-display-*` | `.h1`–`.h4` |
-| **IBM Plex Sans** | Corpo (parágrafos, citações, descrições) | `.body`, `.lede`, `.caption`, texto corrido | `.body`, `.lede`, `.caption` |
-| **IBM Plex Mono** | Mono (eyebrows, labels técnicas, dados) | `.eyebrow`, `.label-mono`, kickers | `.mono`, `.label-mono` |
+| **Libre Baskerville** | Editorial (títulos, quotes, ghost) | `.h-serif`, quotes e palavras-chave em itálico | `.h-serif`, `.ghost` |
+| **Manrope** | Leitura e linguagem natural | corpo, números, nomes, eyebrows, categorias, fontes e credenciais | `.lede`, `.body`, `.small`, `.num`, `.label`, `.eyebrow` |
+| **IBM Plex Mono** | Técnico | eixos, códigos, IDs e períodos | `.technical-label`, `--tech` |
 
-**Hierarquia por italic + weight, NUNCA por troca de fonte.** Ênfase sempre na mesma família (italic + 500/600).
+**Hierarquia por italic + weight, não por troca arbitrária de fonte.** Libre Baskerville é a voz editorial dos títulos; `id-primo` mantém Montserrat ExtraBold/Italic nos displays e usa Libre nas quotes/microcopy editorial.
 
 **Escala semântica** (use essas classes em vez de font-size solto):
-- Display: `.h1` 88px · `.h2` 56px · `.h3` 32px · `.h4` 20px (Space Grotesk)
-- Text: `.lede` 24px · `.body` 18px · `.caption` 14px (IBM Plex Sans)
-- Mono: `.label-mono` 12px · `.eyebrow` 13px (IBM Plex Mono)
-- Tokens CSS: `--fs-display-xl` 148 (capa) · `--fs-display-l` 108 (divisor) · `--fs-display-m` 72 · `--fs-display-s` 44 · `--fs-text-l` 28 · `--fs-text-m` 18 · `--fs-text-s` 14 · `--fs-mono` 12
+- Display editorial: capa 88–92px · divisor 72–76px · mentor 80–88px · conteúdo 44–56px. Evite passar de 92px sem exceção geométrica documentada e validada.
+- Texto Manrope: `.lede` 21px · `.body` 18px · `.small` 14px.
+- Labels Manrope: `.eyebrow` 13px · `.label`/`.chip` 12–13px.
+- Técnico: `.technical-label` 12px em IBM Plex Mono.
+
+**Pills são seletivas.** Use cápsula apenas para estado, seleção, duração ou nó estrutural. Metadado, categoria, fonte, credencial e delta usam label simples. Capas não levam eyebrow nem bloco de metadados visível.
 
 ---
 
@@ -135,7 +137,7 @@ Slides que **devem** ser dark por design: capa (1), divisor de capítulo (24), p
 
 ## Footer dos slides
 - **Sem contagem de slides** (`01 / 29` etc.) — templates são reaproveitados em outros decks.
-- Footer via `data-section="..."` no `<article class="slide">` → renderiza como eyebrow canto superior esquerdo via `::before` em mono 11px muted. **Opcional** (se vazio, não renderiza nada).
+- `data-section="..."` no `<article class="slide">` é apenas metadado de busca/organização e **não renderiza nada**.
 - HTML **nunca** deve duplicar o footer (não escrever `<div>01 / 29</div>`).
 
 ---
@@ -150,7 +152,7 @@ Slides que **devem** ser dark por design: capa (1), divisor de capítulo (24), p
 
 ## Restrições de design (rígidas)
 1. **Accent dourado: MÁXIMO 1× por slide** (barra do `.eyebrow::before` conta como a mesma pinta). Exceção: o accent pode aparecer em 2 unidades SE uma for a barra do eyebrow e a outra for uma palavra só em `<em>` dentro de texto (não em heading inteiro).
-2. **Ênfase tipográfica** = `font-style: italic` + `font-weight: 500/600`. Nunca trocar pra serif (serif só no título da capa + dividers editoriais com Cormorant Garamond).
+2. **Ênfase tipográfica** = `font-style: italic` + peso coerente dentro da família. Libre Baskerville é reservada à voz editorial; no Primo, Montserrat continua exclusiva dos displays.
 3. **Layout assimétrico** quando variance > 4 (regra do design-taste-frontend). Evitar hero centralizado.
 4. **Sem card/sombra/glass**. Hierarquia com `border-top: 1-2px solid var(--ink)` ou `var(--rule)`.
 5. **Sem emoji em títulos, subtitles, headings ou labels** (a menos que carregue significado semântico).
@@ -195,7 +197,7 @@ artifacts/
 | 10 | Stats (4 colunas) | Dados | light | Métricas, título com indent assimétrico |
 | 11 | Agenda | Roteiro | light | 4 linhas com etapa atual em italic+accent |
 | 12 | Imagem + legenda | Caso | light | Frame escuro 62% + sidebar 30% |
-| 13 | Lista numerada | 5 princípios | light | Items compactos, tag mono à direita |
+| 13 | Lista numerada | 5 princípios | light | Items compactos, label à direita |
 | 14 | Três pilares | Manifesto | light | Layout horizontal, 3 eixos |
 | 15 | Encerramento | Fechamento | light | Hero + rail de contato |
 | 16 | Gráfico vertical + nota | Volume | light | Barras verticais + insight editorial |
@@ -224,11 +226,11 @@ artifacts/
 | 27 | Mentor hero | Bio + retrato grande | light + dark | Retrato 38% à direita + nome gigante (140px) + bio em blocos separados por hairline + signoff mono. Diferente do 02-palestrante (nome 108px, bio em 1 parágrafo corrido) — tipografia maior e bio estruturada em blocos. Baseado nos slides 03/14 (mentor / few-shot learner). |
 | 28 | Transição com aceleradores | Transição + lista | light + dark | Rail estreito (280px) com eyebrow + label-sub à esquerda; H1 + body + fileira de 4 itens numerados com hairline no topo à direita. Bom pra "o que vem a seguir". Baseado no slide 04 (transição). |
 | 29 | Bento comparativo | Comparação em mosaico duplo | light + dark | DOIS bentos internos lado a lado (1 hero + 2 células menores cada), com group-label acima de cada um — compara "lado A" vs "lado B". Diferente do 18-bento (1 mosaico só) e do 22-mixed-grid (matriz 2×2 + painel). Baseado no slide 05 (onde a IA ajuda). |
-| 30 | Grid de ferramentas | Grid 4 colunas descritivo | light + dark | 4 colunas com índice + nome grande + descrição + tag mono (empurrada ao fim com margin-top:auto) + faixa gold de takeaway no rodapé. Diferente do 10-stats (números puros) — aqui o conteúdo é descritivo, não numérico. Baseado no slide 09 (pilha de ferramentas). |
+| 30 | Grid de ferramentas | Grid 4 colunas descritivo | light + dark | 4 colunas com índice + nome grande + descrição + label (empurrada ao fim com margin-top:auto) + faixa gold de takeaway no rodapé. Diferente do 10-stats (números puros) — aqui o conteúdo é descritivo, não numérico. Baseado no slide 09 (pilha de ferramentas). |
 | 31 | Narrativa numérica | 3 colunas editoriais | light + dark | Cada coluna: hero-num (dado/símbolo) + headline com 1 `<em>` + parágrafo explicativo. Fecha com takeaway centralizado. Diferente do 10-stats (métrica + label curto) — aqui ensina um conceito em 3 passos. Baseado no slide 10 (métricas). |
 | 32 | Bento de métricas | Mosaico 3×3 assimétrico | light + dark | 6 células de tamanhos variados numa grade 3×3, cada uma com kicker + headline + sub + 1 bignum. Diferente do 22-mixed-grid (matriz 2×2 + painel lateral). Bom pra breakdown de entregáveis (ex: 70/20/10). Baseado no slide 13 (entrega do exercício). |
 | 33 | Três pilares percentuais (dark) | Manifesto / regra de alocação | dark | 3 eixos lado a lado (não empilhados) com hairline vertical entre eles, cada um com um número/percentual gigante em gold. Diferente do 14-tres-pilares (linhas horizontais empilhadas, light). Baseado no slide 14 (70/20/10). |
-| 34 | Encerramento quote (dark) | Fechamento com citação | dark | Quote serif grande centralizada + atribuição mono + caixa de CTA com hairlines gold acima/abaixo + marca centralizada no topo (espelha a capa). Diferente do 15-encerramento (hero + rail de contato, light). Baseado no slide 16 (encerramento). |
+| 34 | Encerramento quote (dark) | Fechamento com citação | dark | Quote serif grande centralizada + atribuição em label simples + caixa de CTA com hairlines gold acima/abaixo + marca centralizada no topo (espelha a capa). Diferente do 15-encerramento (hero + rail de contato, light). Baseado no slide 16 (encerramento). |
 
 ### 14 templates da expansão v4 (2026-07 — gráficos, imagens, quotes, comparação, sequência)
 
@@ -237,11 +239,11 @@ artifacts/
 | 35 | Gráfico de linha | Dados / tendência | light + dark | Único gráfico em SVG inline (polyline + dots + gridlines dashed); série base em `--fg`, último segmento/ponto + valor final em accent; coluna editorial de insight à direita. Coordenadas comentadas com a conversão valor→y. |
 | 36 | Gráfico donut | Dados / composição | light + dark | Donut via `conic-gradient` (percentuais comentados), furo central com `::after` em `--bg` + número grande; segmentos neutros via `color-mix(--fg, --bg)`, 1 fatia em accent; legenda com hairline-top à direita. |
 | 37 | Barras duplas | Dados / antes-depois | light + dark | Barras verticais agrupadas, 2 séries × 4 categorias; série "Antes" em `--fg-muted`, série "Com IA" em accent; legenda mono no topo; técnica do 16 (val dentro do `.stem`, alturas px comentadas). |
-| 38 | Barras de progresso | Dados / adoção-share | light + dark | 4-5 barras horizontais: label mono + track `--bg-2` + fill px pré-calculado + valor %; só a linha mais importante em accent; nota "como ler" no rodapé. |
+| 38 | Barras de progresso | Dados / adoção-share | light + dark | 4-5 barras horizontais: label Manrope + track `--bg-2` + fill px pré-calculado + valor %; só a linha mais importante em accent; nota "como ler" no rodapé. |
 | 39 | Imagem full + overlay | Imagem hero | **dark (único)** | Foto full-bleed 1600×900 + overlay `linear-gradient(to top, rgba(0,11,21,0.92), …)` + eyebrow/título/caption ancorados na base esquerda. Comentário no HTML documenta como trocar o placeholder por foto real. Portado do padrão de overlay do deck founder-ia. |
 | 40 | Imagem hero lateral | Imagem + tese | light + dark | Imagem full-bleed lateral direita 38% (topo a base, sem moldura) com `.edge-blend` de 120px (`linear-gradient(to right, var(--bg), transparent)`) fundindo com o fundo; esquerda com título display 100px + lede + bloco hairline. Portado do slide 03-mentor do deck founder-ia. |
 | 41 | Galeria duo | Imagem / evidências | light + dark | Duas molduras "mat de galeria" (gradiente + keyline dourada, técnica do 26) lado a lado com legendas mono (Fig. 01/02); bom pra antes/depois visual. |
-| 42 | Quote de post/tweet | Citação / evidência | light + dark | Post do LinkedIn/X reproduzido em bloco com border hairline (sem sombra): avatar circular 56px + nome/handle + texto 32px + meta mono; coluna direita de contexto editorial "por que importa". |
+| 42 | Quote de post/tweet | Citação / evidência | light + dark | Post do LinkedIn/X reproduzido em bloco com border hairline (sem sombra): avatar circular 56px + nome/handle + texto 32px + metadado Manrope; coluna direita de contexto editorial "por que importa". |
 | 43 | Quote dupla | Citação / contraste | light + dark | Duas citações lado a lado com vrule central e aspa decorativa grande em cada lado; atribuição do lado defendido em accent. |
 | 44 | Tabela comparativa | Comparação / matriz | light + dark | Grid 4 col × 5 linhas com técnica bento (gap 1px sobre `--hairline`); header mono uppercase; coluna recomendada com `border-top: 2px solid var(--accent)`; marcadores tipográficos ● ○ — com legenda. |
 | 45 | Checklist fazer × evitar | Comparação / prática | light + dark | Duas colunas: "o que funciona" (+ mono) vs "o que evitar" (— mono muted); itens separados por hairlines; barra accent só no header positivo. |
@@ -299,9 +301,9 @@ artifacts/
 - **Slide 6 (will-smith) é o caso clássico de "vídeo pesado no g4os-pages"** — comprimir com ffmpeg `libx264 -crf 28 -vf "scale=-2:480" -an` antes de inline-ar (33MB → 610KB).
 - **Slide 6 também é o caso de "src= como string literal quebra template"** — em cards de passador publicado, use `ifr.setAttribute('srcdoc', html)` em vez de template literal com `${s.html}`.
 - **Os darks v3 são o caso clássico de "token cru não flipa"** — 20 variantes dark usavam `color: var(--ink)` (token cru, #0F1419) achando que flipava no `.mode-dark`. Só os tokens semânticos (`--fg`, `--bg`…) flipavam → letra preta sobre navy. Corrigido com safety net no style.css (tokens crus agora flipam também) + `var(--on-accent)` para texto sobre painel dourado.
-- **`Cormorant Garamond` agora é carregada pelo `style.css`** (junto das 3 famílias). Antes, os templates 26/34/43 declaravam a serif sem carregá-la → fallback genérico feio. Não precisa mais de `<link>` extra no slide.
+- **Libre Baskerville é carregada pelo `style.css`** junto de Manrope e IBM Plex Mono; não adicione `<link>` de fonte por slide.
 - **Eyebrow local ≠ `data-section`** — os dois não podem dizer a mesma coisa (redundância visível no canto do slide). `data-section` = seção do deck; eyebrow = tema do slide.
-- **Template 30 é o caso clássico de "eyebrow local em cima do data-section"** — o `data-section` renderiza via `.slide::before` em `top:48px; left:var(--pad)`. Nenhum elemento local pode ocupar essa faixa; eyebrows locais começam em `top:96px`.
+- **`data-section` não é elemento visual** — ele serve apenas para busca/organização. Quando um slide de conteúdo precisar de kicker, use uma única `.eyebrow`; capas ficam sem kicker e sem bloco visível de metadados.
 - **Template 31 é o caso clássico de "orçamento de accent estourado por repetição"** — 3 colunas iguais com número gold cada = 3 unidades de accent. Em layouts repetidos, só a coluna/célula líder (`.lead`) leva accent; as demais ficam em `--fg`.
 - **Publicação única em sites.g4oscloud.com** — para o passador inlinado, cada slide precisa ter o `style.css` inline também (senão o CSS não carrega no srcdoc). 5MB é o limite por arquivo.
 
@@ -345,7 +347,7 @@ artifacts/
 - **Catálogo canônico de 52 templates Órbita (curto)**: `templates-short-deck/` (local — vide README) + [`templates-short-deck/GUIA.md`](templates-short-deck/GUIA.md)
 - **Catálogo canônico de 109 templates Órbita (expandido)**: `templates-expanded-deck/` (local — vide README) + [`templates-expanded-deck/GUIA.md`](templates-expanded-deck/GUIA.md)
 - **Biblioteca especializada de frameworks Órbita**: `deck-frameworks/` + [`deck-frameworks/GUIA.md`](deck-frameworks/GUIA.md)
-- **Variantes completas de identidade**: [`id-next/README.md`](id-next/README.md), [`id-scale/README.md`](id-scale/README.md), [`id-club/README.md`](id-club/README.md) e [`id-primo/README.md`](id-primo/README.md)
+- **Variantes de identidade**: [`id-next/README.md`](id-next/README.md), [`id-scale/README.md`](id-scale/README.md), [`id-club/README.md`](id-club/README.md) e [`id-primo/README.md`](id-primo/README.md)
 - **Acervo v4 (48 templates hairline, congelado)**: `templates-legacy/`
 - **Catálogo navegável** (grid com filtro por categoria + toggle light/dark): `examples/catalog.html` — abrir via servidor local (`python3 -m http.server` na raiz) por causa dos iframes
 - **Playbook narrativo** (prosa + exemplos): `playbook.md` (mesma pasta)

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-g4-slide-next="47-perguntas.html" data-g4-slide-previous="45-kpi-grid.html">
 <head>
 <meta charset="utf-8">
 <title>46 · Roadmap</title>
-<link rel="stylesheet" href="style.css?v=club1" />
+<link rel="stylesheet" href="style.css?v=20260811-fonts-labels" />
 <style>
   /* Roadmap de 3 fases em colunas altas com marcos; fase atual gold.
      Conectores de seta fina em mono entre as colunas. */
 
   .head{position:absolute;left:var(--pad);right:var(--pad);top:96px;
     display:flex;align-items:flex-end;justify-content:space-between;gap:60px}
-  .head .eyebrow{margin-bottom:20px}
+  .head .label{margin-bottom:20px}
   .head h1{font-size:56px;max-width:780px}
   .head .read{max-width:380px;padding-bottom:6px}
 
@@ -22,8 +22,8 @@
   .fase--2{left:588px}
   .fase--3{left:1080px}
 
-  .fase .chip{align-self:flex-start;margin-bottom:14px}
-  .fase h2{font-family:var(--num);font-weight:600;font-size:25px;
+  .fase .chip,.fase .phase-label{align-self:flex-start;margin-bottom:14px}
+  .fase h2{font-family:var(--num);font-weight:600;font-size:24px;
     letter-spacing:-.01em;color:var(--text-1);margin-bottom:6px}
   .fase .tag{margin-bottom:14px}
 
@@ -37,11 +37,301 @@
 
   /* conectores: centrados nos gaps 520..588 e 1012..1080 */
   .arrow{position:absolute;top:540px;width:68px;text-align:center;
-    font-family:var(--mono);font-size:34px;font-weight:400;
+    font-family:var(--label);font-size:34px;font-weight:400;
     color:var(--text-3);line-height:1}
   .arrow--1{left:520px}
   .arrow--2{left:1012px}
 </style>
+<style data-g4-animation-runtime="1">/* G4 Slide Studio · runtime de animações */
+[data-g4-animation] {
+  animation: none;
+}
+html.g4-animation-runtime-static [data-g4-animation] {
+  animation: none !important;
+  opacity: 1 !important;
+}
+html.g4-animation-runtime-static [data-g4-animation="fade-up"],
+html.g4-animation-runtime-static [data-g4-animation="fade-down"],
+html.g4-animation-runtime-static [data-g4-animation="fade-left"],
+html.g4-animation-runtime-static [data-g4-animation="fade-right"] { translate: none !important; }
+html.g4-animation-runtime-static [data-g4-animation="zoom"] { scale: 1 !important; }
+html.g4-animation-runtime-static [data-g4-animation="wipe"] { clip-path: none !important; }
+html.g4-animation-runtime-active [data-g4-animation] { animation: none !important; opacity: 0; }
+html.g4-animation-runtime-active [data-g4-animation="fade-up"] { translate: 0 24px; }
+html.g4-animation-runtime-active [data-g4-animation="fade-down"] { translate: 0 -24px; }
+html.g4-animation-runtime-active [data-g4-animation="fade-left"] { translate: 24px 0; }
+html.g4-animation-runtime-active [data-g4-animation="fade-right"] { translate: -24px 0; }
+html.g4-animation-runtime-active [data-g4-animation="zoom"] { scale: .92; }
+html.g4-animation-runtime-active [data-g4-animation="wipe"] { clip-path: inset(0 100% 0 0); }
+@keyframes g4-animate-fade { from { opacity: 0; } }
+@keyframes g4-animate-fade-up { from { opacity: 0; translate: 0 24px; } }
+@keyframes g4-animate-fade-down { from { opacity: 0; translate: 0 -24px; } }
+@keyframes g4-animate-fade-left { from { opacity: 0; translate: 24px 0; } }
+@keyframes g4-animate-fade-right { from { opacity: 0; translate: -24px 0; } }
+@keyframes g4-animate-zoom { from { opacity: 0; scale: .92; } }
+@keyframes g4-animate-wipe { from { opacity: 0; clip-path: inset(0 100% 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-g4-animation] { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+}</style>
+<script data-g4-animation-runtime="1">(function g4AnimationRuntime() {
+  "use strict";
+  var root = document.documentElement;
+  var renderParams = new URLSearchParams(window.location.search);
+  var embeddedRenderMode = root.getAttribute("data-g4-render");
+  var staticRender = root.classList.contains("g4-animation-runtime-static")
+    || renderParams.has("thumb")
+    || renderParams.get("g4-render") === "thumbnail"
+    || embeddedRenderMode === "thumbnail"
+    || embeddedRenderMode === "static";
+  if (staticRender) {
+    root.classList.add("g4-animation-runtime-static");
+    root.classList.remove("g4-animation-runtime-active");
+    root.setAttribute("data-g4-animation-state", "static");
+    return;
+  }
+  root.classList.add("g4-animation-runtime-active");
+
+  function numberAttribute(element, name, fallback, min, max) {
+    var value = Number(element.getAttribute(name));
+    if (!Number.isFinite(value)) value = fallback;
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function frames(effect, reducedMotion) {
+    if (reducedMotion) return [{ opacity: 0 }, { opacity: 1 }];
+    var values = {
+      fade: [{ opacity: 0 }, { opacity: 1 }],
+      "fade-up": [{ opacity: 0, translate: "0 24px" }, { opacity: 1, translate: "none" }],
+      "fade-down": [{ opacity: 0, translate: "0 -24px" }, { opacity: 1, translate: "none" }],
+      "fade-left": [{ opacity: 0, translate: "24px 0" }, { opacity: 1, translate: "none" }],
+      "fade-right": [{ opacity: 0, translate: "-24px 0" }, { opacity: 1, translate: "none" }],
+      zoom: [{ opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1 }],
+      wipe: [{ opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0 0 0)" }]
+    };
+    return values[effect] || values.fade;
+  }
+
+  function start() {
+    var reducedMotion = !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var elements = Array.prototype.slice.call(document.querySelectorAll("[data-g4-animation]"));
+    elements.sort(function (a, b) {
+      return numberAttribute(a, "data-g4-animation-order", 999, 0, 999)
+        - numberAttribute(b, "data-g4-animation-order", 999, 0, 999);
+    });
+    var groups = [];
+    elements.forEach(function (element) {
+      var trigger = element.getAttribute("data-g4-animation-trigger") || "after-previous";
+      var item = {
+        element: element,
+        effect: element.getAttribute("data-g4-animation") || "fade",
+        duration: numberAttribute(element, "data-g4-animation-duration", 600, 100, 5000),
+        delay: numberAttribute(element, "data-g4-animation-delay", 0, 0, 30000),
+        easing: element.getAttribute("data-g4-animation-easing") || "ease-out",
+        trigger: trigger
+      };
+      if (!groups.length || trigger !== "with-previous") groups.push({ clickRequired: trigger === "on-click", items: [item] });
+      else groups[groups.length - 1].items.push(item);
+    });
+
+    var nextGroupIndex = 0;
+    var transition = null;
+    var transitionToken = 0;
+    var pausedAfterBack = false;
+    var navigationPending = false;
+
+    function setState(value) { root.setAttribute("data-g4-animation-state", value); }
+
+    function isInteractiveTarget(target) {
+      return !!target && !!target.closest
+        && !!target.closest("a,button,input,select,textarea,[contenteditable]:not([contenteditable='false'])");
+    }
+
+    function requestSlide(direction, source) {
+      if (navigationPending) return;
+      var forward = direction === "forward";
+      var eventName = forward ? "g4-slide-advance" : "g4-slide-back";
+      var attributeName = forward ? "data-g4-slide-next" : "data-g4-slide-previous";
+      var detail = { direction: direction, source: source || direction };
+      var navigationEvent = new CustomEvent(eventName, { detail: detail, cancelable: true });
+      document.dispatchEvent(navigationEvent);
+      if (navigationEvent.defaultPrevented) return;
+      if (window.parent && window.parent !== window) {
+        navigationPending = true;
+        window.parent.postMessage({ type: eventName, detail: detail }, "*");
+        return;
+      }
+      var slide = root.getAttribute(attributeName);
+      if (!slide) return;
+      navigationPending = true;
+      window.location.assign(new URL(slide, window.location.href).toString());
+    }
+
+    function animationOptions(item, direction) {
+      return {
+        duration: reducedMotion ? 1 : item.duration,
+        delay: direction === "forward" && !reducedMotion ? item.delay : 0,
+        easing: reducedMotion ? "linear" : item.easing,
+        fill: "both",
+        iterations: 1
+      };
+    }
+
+    function waitForPlayers(players) {
+      return Promise.all(players.map(function (player) {
+        return player.finished.catch(function () {});
+      }));
+    }
+
+    function playForward(index) {
+      if (transition || index < 0 || index >= groups.length) return Promise.resolve();
+      var group = groups[index];
+      var token = ++transitionToken;
+      var players = group.items.map(function (item) {
+        return item.element.animate(frames(item.effect, reducedMotion), animationOptions(item, "forward"));
+      });
+      transition = { direction: "forward", index: index, players: players, token: token };
+      setState("playing-forward");
+      return waitForPlayers(players).then(function () {
+        if (!transition || transition.token !== token) return;
+        group.players = players;
+        transition = null;
+        nextGroupIndex = index + 1;
+        continueAutomatic();
+      });
+    }
+
+    function playBackward(index) {
+      if (transition || index < 0 || index >= groups.length) return Promise.resolve();
+      var group = groups[index];
+      var token = ++transitionToken;
+      var players = group.items.map(function (item) {
+        return item.element.animate(frames(item.effect, reducedMotion).slice().reverse(), animationOptions(item, "backward"));
+      });
+      (group.players || []).forEach(function (player) { player.cancel(); });
+      group.players = [];
+      transition = { direction: "backward", index: index, players: players, token: token };
+      setState("playing-backward");
+      return waitForPlayers(players).then(function () {
+        if (!transition || transition.token !== token) return;
+        players.forEach(function (player) { player.cancel(); });
+        transition = null;
+        nextGroupIndex = index;
+        pausedAfterBack = true;
+        setState("waiting");
+      });
+    }
+
+    function continueAutomatic() {
+      if (transition) return;
+      if (nextGroupIndex >= groups.length) {
+        setState("complete");
+        return;
+      }
+      if (pausedAfterBack || groups[nextGroupIndex].clickRequired) {
+        setState("waiting");
+        return;
+      }
+      playForward(nextGroupIndex);
+    }
+
+    function finishTransition() {
+      if (!transition) return false;
+      transition.players.forEach(function (player) {
+        try { player.finish(); } catch (_) {}
+      });
+      return true;
+    }
+
+    function reverseActiveForward() {
+      if (!transition || transition.direction !== "forward") return false;
+      var active = transition;
+      var token = ++transitionToken;
+      transition = { direction: "backward", index: active.index, players: active.players, token: token };
+      setState("playing-backward");
+      active.players.forEach(function (player) {
+        try { player.reverse(); } catch (_) { player.cancel(); }
+      });
+      waitForPlayers(active.players).then(function () {
+        if (!transition || transition.token !== token) return;
+        active.players.forEach(function (player) { player.cancel(); });
+        transition = null;
+        nextGroupIndex = active.index;
+        pausedAfterBack = true;
+        setState("waiting");
+      });
+      return true;
+    }
+
+    function move(direction, source) {
+      if (direction === "forward") {
+        if (transition) {
+          finishTransition();
+          return;
+        }
+        if (nextGroupIndex < groups.length) {
+          pausedAfterBack = false;
+          playForward(nextGroupIndex);
+          return;
+        }
+        requestSlide("forward", source);
+        return;
+      }
+
+      if (transition) {
+        if (transition.direction === "forward") reverseActiveForward();
+        else finishTransition();
+        return;
+      }
+      if (nextGroupIndex > 0) {
+        playBackward(nextGroupIndex - 1);
+        return;
+      }
+      requestSlide("backward", source);
+    }
+
+    function eventDirection(event) {
+      if (!event || event.type === "click" || event.type === "g4-animation-advance") return "forward";
+      if (event.type === "g4-animation-back") return "backward";
+      if (event.type !== "keydown") return "";
+      if (event.altKey || event.ctrlKey || event.metaKey) return "";
+      if (event.key === " " && event.shiftKey) return "backward";
+      if (["ArrowRight", "ArrowDown", "PageDown", "Enter", " "].includes(event.key)) return "forward";
+      if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(event.key)) return "backward";
+      return "";
+    }
+
+    function handleNavigation(event) {
+      if ((event.type === "click" || event.type === "keydown") && isInteractiveTarget(event.target)) return;
+      var direction = eventDirection(event);
+      if (!direction) return;
+      if (event.cancelable) event.preventDefault();
+      event.stopPropagation && event.stopPropagation();
+      event.stopImmediatePropagation && event.stopImmediatePropagation();
+      if (event.type === "keydown" && event.repeat) return;
+      move(direction, event.type);
+    }
+
+    document.addEventListener("click", handleNavigation, true);
+    document.addEventListener("keydown", handleNavigation, true);
+    document.addEventListener("g4-animation-advance", handleNavigation);
+    document.addEventListener("g4-animation-back", handleNavigation);
+    window.addEventListener("message", function (event) {
+      if (window.parent === window || event.source !== window.parent || !event.data) return;
+      if (event.data.type === "g4-animation-advance") move("forward", "message");
+      if (event.data.type === "g4-animation-back") move("backward", "message");
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: "g4-animation-ready",
+        detail: { hasAnimations: groups.length > 0 }
+      }, "*");
+    }
+    continueAutomatic();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
+})();</script>
 </head>
 <body>
 <!-- copy = Lorem Ipsum calibrado ao layout · troque pelo seu conteúdo mantendo comprimentos -->
@@ -50,7 +340,7 @@
 
     <header class="head">
       <div>
-        <div class="eyebrow">Lorem ipsum dolor</div>
+        <div class="label">Lorem ipsum dolor</div>
         <h1 class="h-serif">Lorem ipsum <em>dolor sit amet elit.</em></h1>
       </div>
       <p class="body read">Lorem ipsum dolor sit amet, consectetur adipiscing elit — sed tempor incididunt labore magna.</p>
@@ -59,7 +349,7 @@
     <section class="fase surface surface--gold fase--1">
       <span class="chip chip--gold"><span class="dot"></span>Lorem</span>
       <h2>Lorem ipsum</h2>
-      <p class="mono-label tag">Lorem 01 · Jul–Set 2026</p>
+      <p class="technical-label tag">Lorem 01 · Jul–Set 2026</p>
       <div class="marco"><span class="dot" aria-hidden="true"></span><p class="small">Lorem ipsum 5 dolor sit amet consectetur adipiscing elit</p></div>
       <div class="marco"><span class="dot" aria-hidden="true"></span><p class="small">Dolor sit 3 amet consectetur adipiscing elit sed tempor</p></div>
       <div class="marco"><span class="dot" aria-hidden="true"></span><p class="small">Lorem ipsum 20 dolor sit amet consectetur elit</p></div>
@@ -69,9 +359,9 @@
     <div class="arrow arrow--1" aria-hidden="true">→</div>
 
     <section class="fase surface surface--flat fase--2">
-      <span class="chip">Consectetur elit</span>
+      <span class="label phase-label">Consectetur elit</span>
       <h2>Consectetur adipiscing</h2>
-      <p class="mono-label tag">Lorem 02 · Out–Dez 2026</p>
+      <p class="technical-label tag">Lorem 02 · Out–Dez 2026</p>
       <div class="marco"><span class="dot" aria-hidden="true"></span><p class="small">Lorem ipsum dolor sit amet consectetur adipiscing elit</p></div>
       <div class="marco"><span class="dot" aria-hidden="true"></span><p class="small">Lorem ipsum dolor sit amet consectetur adipiscing elit sed</p></div>
       <div class="marco"><span class="dot" aria-hidden="true"></span><p class="small">Lorem ipsum 6 dolor sit — amet de 60% consectetur elit</p></div>
@@ -81,9 +371,9 @@
     <div class="arrow arrow--2" aria-hidden="true">→</div>
 
     <section class="fase surface surface--flat fase--3">
-      <span class="chip">2027</span>
+      <span class="label phase-label">2027</span>
       <h2>Tempor incididunt</h2>
-      <p class="mono-label tag">Lorem 03 · Sit amet</p>
+      <p class="technical-label tag">Lorem 03 · Sit amet</p>
       <div class="marco"><span class="dot" aria-hidden="true"></span><p class="small">Lorem ipsum dolor sit amet consectetur elit</p></div>
       <div class="marco"><span class="dot" aria-hidden="true"></span><p class="small">Lorem ipsum dolor sit amet consectetur adipiscing</p></div>
       <div class="marco"><span class="dot" aria-hidden="true"></span><p class="small">Dolor sit amet consectetur adipiscing elit tempor</p></div>
